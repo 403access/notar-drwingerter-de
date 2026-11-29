@@ -41,6 +41,19 @@ jobs:
           npm run budget
           npm run check:links
 
+      - name: Rechtliche Freigabe (nur Produktion)
+        if: ${{ (github.event.inputs.target || 'staging') == 'production' }}
+        run: |
+          set -euo pipefail
+          OPEN=$(grep -rl "PRUEFEN" site --include="*.html" || true)
+          if [ -n "$OPEN" ]; then
+            echo "::error::Offene PRUEFEN-Marker — Produktion gesperrt:"
+            echo "$OPEN"
+            echo "Nach Freigabe die Marker entfernen (Commit) oder den Workflow-Parameter erzwingen."
+            exit 1
+          fi
+          echo "Keine offenen PRUEFEN-Marker."
+
       - name: lftp installieren
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 

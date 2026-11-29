@@ -68,8 +68,8 @@ bash tools/check-redirects.sh http://127.0.0.1:8090   # mit tools/httpd-test.con
 3. **Barrierefreiheit als Abnahmekriterium** (WCAG 2.2 AA), nicht als Nachbesserung.
 4. **Jede Änderung ist ein Commit, jeder Commit ist prüfbar** (CI-Gates vor Deploy).
 5. **Rechtliche Aussagen sind Entwürfe** und vor Veröffentlichung anwaltlich/datenschutzfachlich zu
-   prüfen — im Quelltext als `<!-- PRUEFEN -->` markiert; auf `main` blockiert die Pipeline offene
-   Marker.
+   prüfen — im Quelltext als `<!-- PRUEFEN -->` markiert. Ein Deploy nach **Produktion** ist
+   gesperrt, solange offene Marker existieren; die CI selbst bleibt grün.
 
 ## Offene Punkte vor Livegang
 

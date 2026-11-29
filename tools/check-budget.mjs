@@ -122,16 +122,15 @@ if (existsSync(datenschutz)) {
   }
 }
 
-// --- 6. Offene Prüf-Marker auf main = blockierend -------------------------
-const branch = process.env.GITHUB_REF_NAME || "";
+// --- 6. Offene Prüf-Marker: immer melden, Deploy nach Produktion blockt ---
+// (Die Freigabe ist ein menschlicher Schritt, kein Lint-Fehler. Deshalb Warnung hier,
+//  harte Sperre im Deploy-Workflow für das Environment "production".)
 const markers = files.filter(
   (f) => /\.(html|css)$/.test(f) && readFileSync(f, "utf8").includes("PRUEFEN"),
 );
 if (markers.length) {
   const list = markers.map((f) => relative(SITE, f)).join(", ");
-  const msg = `offene PRUEFEN-Marker in: ${list}`;
-  if (branch === "main") problems.push(msg + " — vor dem Deploy entfernen oder bestätigen");
-  else warn.push(msg);
+  warn.push(`offene PRUEFEN-Marker (rechtliche Freigabe nötig): ${list}`);
 }
 
 // --- 7. Ausgabe ------------------------------------------------------------
