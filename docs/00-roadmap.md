@@ -6,6 +6,10 @@
 
 Legende: `✅ erledigt` · `🟨 in Arbeit` · `⬜ offen` · `⏸ wartet auf Kunde` · `PT` = Personentage
 
+**Detailnachweise:** Phase 2 und 3 sind Position für Position in `08-umsetzungsprotokoll.md`
+dokumentiert (was gebaut, warum, wo, wie geprüft). Die optionalen Positionen E1–E9 haben je ein
+Kurzdossier in `09-optionen.md`. Die Launch-Abnahme steht in `10-launch-checkliste.md`.
+
 ---
 
 ## Phasenübersicht
@@ -87,7 +91,7 @@ passende neue URL; Rollback in < 5 Minuten möglich.
 
 | ID | Aufgabe | Ergebnis | PT | Abhängig von | Status |
 | --- | --- | --- | --- | --- | --- |
-| D1 | Pre-Launch-QA: Checkliste (Inhalte, Recht, Technik, SEO, A11y, Mail) | `docs/05-…md` §6 | 0,5 | B4, C1, C3 | ⬜ |
+| D1 | Pre-Launch-QA: Checkliste (Inhalte, Recht, Technik, SEO, A11y, Mail) | `docs/10-launch-checkliste.md` | 0,5 | B4, C1, C3 | ⬜ |
 | D2 | Cutover: DNS/A-Record-Umstellung, Zertifikat, Mail unangetastet, TTL vorher senken | Runbook §5 | 1 | D1 | ⬜ |
 | D3 | Nachlauf: Search Console, 404-Auswertung, Redirect-Kontrolle, Sitemap-Einreichung | Monitoring | 0,5 | D2 | ⬜ |
 | D4 | Übergabe/Schulung: Zugänge, Dokumentation, „Wie ändere ich eine Öffnungszeit?“ | Übergabeprotokoll | 0,5 | D2 | ⬜ |
@@ -109,7 +113,7 @@ Kunde kann Inhalte selbst pflegen (oder weiß, wo er anfragt).
 | E6 | E-Mail-Authentifizierung: DMARC, DKIM, MTA-STS/TLS-RPT | Aktuell kein DMARC → Spoofing-Risiko für ein Notariat | 0,5 | ⬜ |
 | E7 | CSP schrittweise (report-only → enforce), SRI-frei durch Eigenhosting | Härtung | 0,5 | ⬜ |
 | E8 | Datenschutzfreundliche Reichweitenmessung (serverseitige Log-Auswertung, keine Cookies) | Entscheidungsgrundlage ohne Tracking | 0,5 | ⬜ |
-| E9 | Barrierefreiheitserklärung + Feedback-Kanal (BFSG-Kontext) | Transparenz, Beschwerdeweg | 0,5 | ⬜ |
+| E9 | Barrierefreiheitserklärung + Feedback-Kanal (BFSG-Kontext) | Transparenz, Beschwerdeweg | 0,5 | 🟨 Seite vorhanden, Durchsetzungsstelle offen |
 
 ---
 

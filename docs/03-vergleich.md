@@ -134,3 +134,28 @@ aber sie löst die strukturellen Punkte (Canonical, Performance, A11y, Abhängig
   Anbieter-Subdomain.
 * Die **falsche Datenschutzerklärung** bleibt ein offenes Risiko, solange sie online ist.
 * Jeder Monat mit dem 2,4-MB-Bild kostet Mobilnutzer spürbar Zeit — und die Bereitschaft, wiederzukommen.
+
+---
+
+## 8. Bildvergleich
+
+Gleiche Breite (1440 px), gleiche Seite, gleicher Tag.
+
+| Bestand | Neu |
+| --- | --- |
+| ![Startseite alt](../_research/shots/HOME-desktop.png) | ![Startseite neu](../_research/new-shots/start-desktop.png) |
+| ![Leistungsseite alt](../_research/shots/IMMOBILIEN-desktop.png) | ![Leistungsseite neu](../_research/new-shots/immobilien-desktop.png) |
+| ![Kontakt alt](../_research/shots/KONTAKT-desktop.png) | ![Kontakt neu](../_research/new-shots/notariat-desktop.png) |
+
+Mobil (390 px):
+
+| Bestand | Neu |
+| --- | --- |
+| ![Startseite alt mobil](../_research/shots/HOME-mobile.png) | ![Startseite neu mobil](../_research/new-shots/start-mobile.png) |
+
+Die alten Aufnahmen stammen aus der Live-Seite (über den in `_research/proxy.py` dokumentierten
+Zwischenweg, weil die Domain auf einen internen Host umleitet). Die neuen Aufnahmen sind per
+Chrome DevTools Protocol mit echter Viewport-Emulation erzeugt (`tools/cdp-shot.mjs`).
+
+Zusätzlich als Beleg für P0-1: `_research/shots/login-wall.png` — die Anmeldemaske, die rund jeder
+vierte Besucher statt der Website sieht.
