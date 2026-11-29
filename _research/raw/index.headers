@@ -1,0 +1,23 @@
+HTTP/2 301 
+content-length: 11
+content-type: text/plain
+cookie2: $Version="1"
+date: Sun, 29 Nov 2026 22:07:04 GMT
+location: http://571125261.swh.strato-hosting.eu/
+server: CM4all Webserver
+set-cookie: beng_lb_node=0-7; HttpOnly; Path=/; Version=1; Discard
+
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+X-WS-Origin: available
+X-WS-RateLimit-Limit: 1000
+X-WS-RateLimit-Remaining: 999
+server: CM4all Webserver
+date: Sun, 29 Nov 2026 22:07:05 GMT
+vary: Cookie
+p3p: CP="CAO PSA OUR"
+set-cookie: beng_proxy_session=759fa173fe9623fc0000000097922b8b; HttpOnly; Path=/; Version=1; SameSite=strict; Discard
+cache-control: no-store
+

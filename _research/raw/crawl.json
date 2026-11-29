@@ -1,0 +1,198 @@
+{
+  "/": {
+    "path": "/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/",
+    "status": 200,
+    "bytes": 83595,
+    "file": "raw/index.html"
+  },
+  "/HOME/": {
+    "path": "/HOME/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/HOME/",
+    "status": 200,
+    "bytes": 83630,
+    "file": "raw/HOME.html"
+  },
+  "/NOTAR/": {
+    "path": "/NOTAR/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTAR/",
+    "status": 200,
+    "bytes": 59597,
+    "file": "raw/NOTAR.html"
+  },
+  "/NOTAR/DR-ALEXANDER-WINGERTER/": {
+    "path": "/NOTAR/DR-ALEXANDER-WINGERTER/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTAR/DR-ALEXANDER-WINGERTER/",
+    "status": 200,
+    "bytes": 57498,
+    "file": "raw/NOTAR__DR-ALEXANDER-WINGERTER.html"
+  },
+  "/NOTAR/MITARBEITER/": {
+    "path": "/NOTAR/MITARBEITER/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTAR/MITARBEITER/",
+    "status": 200,
+    "bytes": 56759,
+    "file": "raw/NOTAR__MITARBEITER.html"
+  },
+  "/LEISTUNGEN/": {
+    "path": "/LEISTUNGEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LEISTUNGEN/",
+    "status": 200,
+    "bytes": 61725,
+    "file": "raw/LEISTUNGEN.html"
+  },
+  "/LEISTUNGEN/IMMOBILIEN/": {
+    "path": "/LEISTUNGEN/IMMOBILIEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LEISTUNGEN/IMMOBILIEN/",
+    "status": 200,
+    "bytes": 69783,
+    "file": "raw/LEISTUNGEN__IMMOBILIEN.html"
+  },
+  "/LEISTUNGEN/UNTERNEHMEN/": {
+    "path": "/LEISTUNGEN/UNTERNEHMEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LEISTUNGEN/UNTERNEHMEN/",
+    "status": 200,
+    "bytes": 83736,
+    "file": "raw/LEISTUNGEN__UNTERNEHMEN.html"
+  },
+  "/LEISTUNGEN/VERERBEN/": {
+    "path": "/LEISTUNGEN/VERERBEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LEISTUNGEN/VERERBEN/",
+    "status": 200,
+    "bytes": 69595,
+    "file": "raw/LEISTUNGEN__VERERBEN.html"
+  },
+  "/LEISTUNGEN/SCHENKEN/": {
+    "path": "/LEISTUNGEN/SCHENKEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LEISTUNGEN/SCHENKEN/",
+    "status": 200,
+    "bytes": 61789,
+    "file": "raw/LEISTUNGEN__SCHENKEN.html"
+  },
+  "/LEISTUNGEN/FAMILIE/": {
+    "path": "/LEISTUNGEN/FAMILIE/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LEISTUNGEN/FAMILIE/",
+    "status": 200,
+    "bytes": 66336,
+    "file": "raw/LEISTUNGEN__FAMILIE.html"
+  },
+  "/LEISTUNGEN/NOTFALLVORSORGE/": {
+    "path": "/LEISTUNGEN/NOTFALLVORSORGE/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LEISTUNGEN/NOTFALLVORSORGE/",
+    "status": 200,
+    "bytes": 61829,
+    "file": "raw/LEISTUNGEN__NOTFALLVORSORGE.html"
+  },
+  "/KOSTEN/": {
+    "path": "/KOSTEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/KOSTEN/",
+    "status": 200,
+    "bytes": 58207,
+    "file": "raw/KOSTEN.html"
+  },
+  "/KOSTEN/BERECHNUNG/": {
+    "path": "/KOSTEN/BERECHNUNG/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/KOSTEN/BERECHNUNG/",
+    "status": 200,
+    "bytes": 58924,
+    "file": "raw/KOSTEN__BERECHNUNG.html"
+  },
+  "/KOSTEN/BEISPIELE/": {
+    "path": "/KOSTEN/BEISPIELE/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/KOSTEN/BEISPIELE/",
+    "status": 200,
+    "bytes": 58352,
+    "file": "raw/KOSTEN__BEISPIELE.html"
+  },
+  "/NOTARIAT/": {
+    "path": "/NOTARIAT/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTARIAT/",
+    "status": 200,
+    "bytes": 56911,
+    "file": "raw/NOTARIAT.html"
+  },
+  "/NOTARIAT/OeFFNUNGSZEITEN/": {
+    "path": "/NOTARIAT/OeFFNUNGSZEITEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTARIAT/OeFFNUNGSZEITEN/",
+    "status": 200,
+    "bytes": 71891,
+    "file": "raw/NOTARIAT__OeFFNUNGSZEITEN.html"
+  },
+  "/NOTARIAT/ANFAHRT/": {
+    "path": "/NOTARIAT/ANFAHRT/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTARIAT/ANFAHRT/",
+    "status": 200,
+    "bytes": 54802,
+    "file": "raw/NOTARIAT__ANFAHRT.html"
+  },
+  "/NOTARIAT/KONTAKTFORMULAR/": {
+    "path": "/NOTARIAT/KONTAKTFORMULAR/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTARIAT/KONTAKTFORMULAR/",
+    "status": 200,
+    "bytes": 67796,
+    "file": "raw/NOTARIAT__KONTAKTFORMULAR.html"
+  },
+  "/LINKS/": {
+    "path": "/LINKS/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LINKS/",
+    "status": 200,
+    "bytes": 57470,
+    "file": "raw/LINKS.html"
+  },
+  "/LINKS/REGISTER/": {
+    "path": "/LINKS/REGISTER/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LINKS/REGISTER/",
+    "status": 200,
+    "bytes": 58364,
+    "file": "raw/LINKS__REGISTER.html"
+  },
+  "/LINKS/STANDESORGANISATIONEN/": {
+    "path": "/LINKS/STANDESORGANISATIONEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LINKS/STANDESORGANISATIONEN/",
+    "status": 200,
+    "bytes": 58638,
+    "file": "raw/LINKS__STANDESORGANISATIONEN.html"
+  },
+  "/LINKS/WEITERE-NUeTZLICHE-ADRESSEN/": {
+    "path": "/LINKS/WEITERE-NUeTZLICHE-ADRESSEN/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/LINKS/WEITERE-NUeTZLICHE-ADRESSEN/",
+    "status": 200,
+    "bytes": 59295,
+    "file": "raw/LINKS__WEITERE-NUeTZLICHE-ADRESSEN.html"
+  },
+  "/FORMULARE1/": {
+    "path": "/FORMULARE1/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/FORMULARE1/",
+    "status": 200,
+    "bytes": 53317,
+    "file": "raw/FORMULARE1.html"
+  },
+  "/index.php/;focus=S4BPRD_com_cm4all_wch_rss_feed_8774798&amp;frame=S4BPRD_com_cm4all_wch_rss_feed_8774798": {
+    "path": "/index.php/;focus=S4BPRD_com_cm4all_wch_rss_feed_8774798&amp;frame=S4BPRD_com_cm4all_wch_rss_feed_8774798",
+    "final_url": "http://571125261.swh.strato-hosting.eu/index.php/",
+    "status": 200,
+    "bytes": 83595,
+    "file": "raw/index.php__;focus=S4BPRD_com_cm4all_wch_rss_feed_8774798&amp;frame=S4BPRD_com_cm4all_wch_rss_feed_8774798.html"
+  },
+  "/IMPRESSUM/": {
+    "path": "/IMPRESSUM/",
+    "final_url": "http://571125261.swh.strato-hosting.eu/IMPRESSUM/",
+    "status": 200,
+    "bytes": 75804,
+    "file": "raw/IMPRESSUM.html"
+  },
+  "/HOME/index.php/;focus=S4BPRD_com_cm4all_wch_rss_feed_8774798&amp;frame=S4BPRD_com_cm4all_wch_rss_feed_8774798": {
+    "path": "/HOME/index.php/;focus=S4BPRD_com_cm4all_wch_rss_feed_8774798&amp;frame=S4BPRD_com_cm4all_wch_rss_feed_8774798",
+    "final_url": "http://571125261.swh.strato-hosting.eu/HOME/index.php/",
+    "status": 200,
+    "bytes": 83630,
+    "file": "raw/HOME__index.php__;focus=S4BPRD_com_cm4all_wch_rss_feed_8774798&amp;frame=S4BPRD_com_cm4all_wch_rss_feed_8774798.html"
+  },
+  "/NOTARIAT/ANFAHRT/index.php/;focus=S4BPRD_com_cm4all_wch_maps_8780008&amp;frame=S4BPRD_com_cm4all_wch_maps_8780008": {
+    "path": "/NOTARIAT/ANFAHRT/index.php/;focus=S4BPRD_com_cm4all_wch_maps_8780008&amp;frame=S4BPRD_com_cm4all_wch_maps_8780008",
+    "final_url": "http://571125261.swh.strato-hosting.eu/NOTARIAT/ANFAHRT/index.php/",
+    "status": 200,
+    "bytes": 54802,
+    "file": "raw/NOTARIAT__ANFAHRT__index.php__;focus=S4BPRD_com_cm4all_wch_maps_8780008&amp;frame=S4BPRD_com_cm4all_wch_maps_8780008.html"
+  }
+}

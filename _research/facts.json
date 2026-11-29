@@ -1,0 +1,102 @@
+{
+  "stand": "2026-11-29",
+  "ziel": "https://notar-drwingerter.de (und https://www.notar-drwingerter.de)",
+  "hosting": {
+    "dns_a": "85.215.6.80",
+    "dns_ns": ["ns.hrb.de", "ns1.rox.net", "ns2.rox.net"],
+    "rdns": "kein PTR gesetzt",
+    "ipv6": "keine AAAA-Records",
+    "webspace": "Strato Webhosting (571125261.swh.strato-hosting.eu)",
+    "cms": "CM4all Website Builder (web4business) — strato-editor.com Runtime, Design sys/cm_dh_088",
+    "kontrollpanel": "https://mein.web4business.de/ (STRATO / web4business)",
+    "mail_mx": ["mx.notarnet.de (10)", "mail1.rox.net (20)"],
+    "spf": "v=spf1 a mx include:spf.notarnet.de ~all",
+    "dmarc": "keiner",
+    "caa": "keiner",
+    "tls_zertifikat": "Let's Encrypt, CN=notar-drwingerter.de, gueltig 25.11.2026-23.02.2027"
+  },
+  "verfuegbarkeit": {
+    "https_zu_http_downgrade": true,
+    "redirect_ziel": "http://571125261.swh.strato-hosting.eu/",
+    "login_wall_treffer": "11 von 40 Anfragen (27,5%) -> 302 https://mein.web4business.de/",
+    "login_wall_screenshot": "shots/login-wall.png",
+    "ttfb_s": [1.06, 1.33, 1.55],
+    "http2_auf_zielhost": false,
+    "kennzahlen": "gemessen 29.11.2026, 40 Requests auf /, 3 Cache-Busting-Requests fuer TTFB"
+  },
+  "seiten": {
+    "anzahl_im_crawl": 28,
+    "davon_duplikate": 3,
+    "sitemap_urls": 23,
+    "sitemap_domain": "https://15761594454.web4business.net",
+    "robots_sitemap": "https://15761594454.web4business.net/sitemap.xml",
+    "canonical_domain": "https://15761594454.web4business.net",
+    "meta_description_identisch_auf_allen_seiten": true,
+    "h1_mehrfach": "20 von 24 Inhaltsseiten",
+    "lang_attribut": "fehlt (<html>)",
+    "favicon": "leeres data:-URI",
+    "jsonld": "keiner",
+    "dataset_datenschutz_seite": "keine eigene Seite; Footer-Link 'Datenschutzerklärung' zeigt auf /IMPRESSUM/"
+  },
+  "performance": {
+    "html_kb": 82,
+    "js_kb_home": 494,
+    "css_kb_home": 79,
+    "hero_png_kb": 2461,
+    "hero_png_dimension": "1559x867",
+    "hero_png_varianten_kb": {"200": 52, "400": 194, "800": 777, "1200": 2461, "1600": 2461},
+    "seitengewicht_kb_ca": 3100,
+    "script_tags_home": 38,
+    "externe_js_bibliotheken": ["jQuery 1.7 (2011)", "Prototype 1.7.3", "jslib 1.4.1", "libcm4all widget-runtime 3.89.7", "font-awesome 4.x"],
+    "bildformate": ["PNG", "JPEG"],
+    "moderne_formate": false,
+    "asset_caching": "far future (Expires 1 Jahr) auf strato-editor.com",
+    "html_caching": "cache-control: no-store"
+  },
+  "sicherheit": {
+    "security_header": [],
+    "hsts": false,
+    "csp": false,
+    "x_content_type_options": false,
+    "referrer_policy": false,
+    "csrf_schutz_formular": "kein Token erkennbar",
+    "captcha": "keines",
+    "honeypot": "keines"
+  },
+  "recht": {
+    "impressum": "vorhanden und weitgehend vollstaendig (§ 5 DDG, Kammer, Aufsicht, Berufsrecht, Haftpflicht, USt-IdNr.)",
+    "odr_link": "http://www.ec.europa.eu/consumers/odr -> HTTP 404 (Plattform zum 20.07.2025 eingestellt)",
+    "datenschutzerklaerung": "im Impressum integriert, ca. 9.000 Zeichen, teils veraltet/inkonsistent",
+    "cookie_banner": "vorhanden, Kategorien standardmaessig aus; technisch notwendige Cookies (beng_proxy_session, beng_lb_node) bereits vor Einwilligung",
+    "drittanbieter": ["CM4all/Strato Runtime (strato-editor.com)", "Bing Maps Widget (consent-gated)", "NotarNow / LegalNow GmbH (externer Formular-Portal)"],
+    "google_fonts": "in Datenschutzerklaerung behauptet, tatsaechlich nicht geladen",
+    "formular_pflichtfelder": ["Vorname", "Nachname", "Strasse", "PLZ/Wohnort", "Telefon", "E-Mail", "Einwilligung"]
+  },
+  "seo": {
+    "broken_external_links": [
+      "http://www.bnotk.de/Notar/Urkunde/index.php (404)",
+      "http://www.ec.europa.eu/consumers/odr (404)",
+      "https://www.vorsorgeregister.de/.../Merkblatt... (404)"
+    ],
+    "externe_links_http": "ueberwiegend http:// statt https://",
+    "title_muster": "'Notar Dr. Alexander Wingerter in Heilbronn - <SEITENLABEL>'",
+    "title_laenge": "49-71 Zeichen",
+    "beschreibung_laenge": 168
+  },
+  "barrierefreiheit": {
+    "outline_entfernt": "main.css: a{outline:0}",
+    "landmarks": "keine (<main>, <nav>, <header>, <footer> fehlen)",
+    "skip_link": false,
+    "bild_alt": "alle 15 Bilder mit alt=\"\" (auch Logo)",
+    "formular_labels": "vorhanden (12 label-Elemente)",
+    "mobile_overflow": "bei 390px Viewport wird Inhalt horizontal abgeschnitten",
+    "tastatur_navigation": "Dropdowns nur per Hover/JS, kein Fokus-Handling erkennbar"
+  },
+  "inhalte": {
+    "seiten": 24,
+    "sprache": "Deutsch, aber <html lang> fehlt",
+    "platzhalter": "Header enthaelt 'Ihr Unternehmen' / 'Bitte fuegen Sie hier Ihren Webseiten-Titel ein.' (im DOM, per CSS versteckt)",
+    "aktualitaet": "'Buero geschlossen 27.12.2023-30.12.2023' steht noch auf der Oeffnungszeiten-Seite",
+    "footer_jahr": "2025"
+  }
+}

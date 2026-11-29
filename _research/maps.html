@@ -1,0 +1,74 @@
+<script type="text/javascript">
+        window.cm4all.widgets.register('/NOTARIAT/ANFAHRT/index.php/', '', 'S4BPRD_com_cm4all_wch_maps_8780008', 'S4BPRD_com_cm4all_wch_maps_8780008');
+      </script>
+          <script type="text/javascript">
+            (function() {
+              window.cm4all.Common.loadCss(
+                  ["/.cm4all/widgetres.php/com.cm4all.wch.maps/css/show.min.css?v=140"]
+              );
+
+              var deferred = jQuery.Deferred();
+              window.cm4all.widgets['S4BPRD_com_cm4all_wch_maps_8780008'].ready = (function() {
+                var ready = function ready(handler) {
+                  deferred.done(handler);
+                };
+                return deferred.promise(ready);
+              })();
+
+              window.cm4all.Common.requireLibrary(
+                  ["/.cm4all/widgetres.php/com.cm4all.wch.maps/js/show.min.js?v=140","https://www.bing.com/api/maps/mapcontrol?callback=cm4widget_fnBingMapsCallback&key=AjVxc0EdiSiYtDoSUTGORvk7ATjHeKxC15_xdddws6dcxQVguPuKUp58MQkZApNz"],
+                  function() {
+                    deferred.resolveWith(window.cm4all.widgets['S4BPRD_com_cm4all_wch_maps_8780008']);
+                  }
+              );
+            })();
+          </script>
+          
+    
+  <div id="C_S4BPRD_com_cm4all_wch_maps_8780008__" class="cm-widget-maps-show">
+  </div>
+  <script type='text/javascript'>
+  (function() {
+    'use strict';
+
+    // workaround for script block will be called two times (SW-1757)
+    window.cm4all.widgets['S4BPRD_com_cm4all_wch_maps_8780008'].init = function() {
+      // to prevent executed again (SW-1757)
+      if(window.cm4all.widgets['S4BPRD_com_cm4all_wch_maps_8780008'].init) {
+        window.cm4all.widgets['S4BPRD_com_cm4all_wch_maps_8780008'].init = undefined;
+      } else {
+        return;
+      }
+
+      // DEBUG
+      if(false) {
+        console.log(
+          "DEBUG: [C_S4BPRD_com_cm4all_wch_maps_8780008__]: init function called.",
+          new Error('No error, only to get call stack.').stack
+        );
+      }
+
+      new window.cm4widget.BingMaps({
+        params: {
+          address: 'Uhlandstraße 21, 74072 Heilbronn, Germany',
+          title: 'Notar Dr. Alexander Wingerter',
+          description: "Tel.+49 7131 991000\ninfo@notar-drwingerter.de", // to preserve new line #18552
+          location: '49.137746,9.223138',
+          center: '49.13774615051497,9.223138000000016',
+          mapstyle: 'normal',
+          zoom: 14,
+          pincolor: 'rgba(0,0,0,0.7)',
+          showaddress: true
+        },
+        texts: {
+          directions: 'Routenplaner'
+        },
+        containerId: 'C_S4BPRD_com_cm4all_wch_maps_8780008__',
+        cPath: 'S4BPRD_com_cm4all_wch_maps_8780008',
+        devmode: false,
+      });
+    };
+
+    window.cm4all.widgets['S4BPRD_com_cm4all_wch_maps_8780008'].ready(window.cm4all.widgets['S4BPRD_com_cm4all_wch_maps_8780008'].init);
+  })();
+  </script>
