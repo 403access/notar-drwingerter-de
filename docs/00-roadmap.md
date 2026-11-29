@@ -61,8 +61,8 @@ Phase 4  Launch                   2 PT   ──►  Phase 5  Ausbau (optional)  
 | B4 | Rechtstexte: Impressum (§ 5 DDG, Kammer, Aufsicht, Berufsrecht, Haftpflicht), Datenschutz, ODR-Hinweis ersetzen | `site/impressum.html`, `site/datenschutz.html` | 1 | A1 | 🟨 Entwurf, `<!-- PRUEFEN -->` offen |
 | B5 | SEO/GEO: Titles, Descriptions je Seite, Canonicals, Open Graph, `Notary`-JSON-LD, Sitemap, robots.txt, favicon | `site/*`, `site/sitemap.xml` | 1 | B2 | ✅ |
 | B6 | Performance-Budget: ≤ 60 KB HTML+CSS pro Seite, keine externen Requests, SVG/optimierte Bilder | Messung in CI | 0,5 | B2 | ✅ |
-| B7 | Barrierefreiheit WCAG 2.2 AA: Landmarks, Skip-Link, Fokus, Kontrast, Tastatur, Sprachauszeichnung | `site/` + pa11y-Bericht | 1 | B2 | ✅ |
-| B8 | Progressive Enhancement: mobile Navigation per `<details>`/Mini-JS, ohne JS voll bedienbar | `site/assets/js/nav.js` (~1 KB) | 0,5 | B2 | ✅ |
+| B7 | Barrierefreiheit WCAG 2.2 AA: Landmarks, Skip-Link, Fokus, Kontrast, Tastatur, Sprachauszeichnung | `site/` + axe-Bericht (2 Viewports) | 1 | B2 | ✅ |
+| B8 | Progressive Enhancement: Navigation als umbrechende Linkliste — **0 Byte JavaScript** auf der ganzen Seite | entfällt (kein Skript nötig) | 0,5 | B2 | ✅ |
 
 **Abnahme:** Alle Seiten valide (html-validate, 0 Fehler), Lighthouse ≥ 95/100/100/100, keine
 externen Requests, Tastaturbedienung vollständig.
@@ -73,7 +73,7 @@ externen Requests, Tastaturbedienung vollständig.
 
 | ID | Aufgabe | Ergebnis | PT | Abhängig von | Status |
 | --- | --- | --- | --- | --- | --- |
-| C1 | CI-Pipeline: HTML-Validierung, CSS-Lint, Linkcheck, axe/pa11y, Lighthouse-Budgets, Größenbudget | `.github/workflows/ci.yml` | 1 | B2 | ✅ |
+| C1 | CI-Pipeline: HTML-Validierung, CSS-Lint, Linkcheck, axe (WCAG 2.2 AA), Lighthouse-Budgets, Größenbudget, `.htaccess`-Test | `.github/workflows/ci.yml` | 1 | B2 | ✅ |
 | C2 | Deployment: Staging- und Produktions-Deploy per SFTP aus GitHub Actions, Secrets, Dry-Run | `.github/workflows/deploy.yml` | 1 | C1 | ✅ (aktiv nach Secrets) |
 | C3 | Server-Konfiguration: HTTPS erzwingen, Security-Header, Caching, 404, **301-Map aller Alt-URLs** | `site/.htaccess` | 0,5 | B2 | ✅ |
 | C4 | Betrieb: Uptime-Monitoring, Backup-/Wiederherstellungsprozess, Änderungsprozess, Verantwortlichkeiten | `docs/05-…md` §7 | 0,5 | C2 | 🟨 |

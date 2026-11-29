@@ -216,7 +216,7 @@ technische Beweis für „Datenschutz by Design".
 
 - [ ] TTL der Zone auf **300 s** senken (A, CNAME) — bei HRB/ROX per Ticket oder Panel.
 - [ ] Zielumgebung vollständig auf einer Subdomain testen (`staging.…`), Basic Auth.
-- [ ] Lighthouse/pa11y gegen Staging, Screenshot-Abgleich Desktop/Mobil.
+- [ ] Lighthouse und axe gegen Staging, Screenshot-Abgleich Desktop/Mobil.
 - [ ] Impressum/Datenschutz fachlich freigegeben (`PRUEFEN`-Marker entfernt).
 - [ ] Alle Alt-URLs gegen Staging prüfen: 301 auf richtiges Ziel? (`tools/check-redirects.sh`)
 

@@ -8,47 +8,48 @@
 ## 1. In einem Satz
 
 Die alte Seite ist eine **Weiterleitung auf einen Baukasten mit Anmeldemaske, 2,4-MB-Bild und
-falschem Canonical**; die neue Seite ist **eine statische, barrierefreie, 60-KB-Site auf der eigenen
-Domain**, die ohne Cookies, ohne Banner und ohne Fremdsysteme auskommt.
+falschem Canonical**; die neue Seite ist **eine statische, barrierefreie 30-KB-Site auf der eigenen
+Domain**, die ohne Cookies, ohne Banner, ohne JavaScript und ohne Fremdsysteme auskommt.
 
 ---
 
 ## 2. Kennzahlen
 
-| Kennzahl | Ist | Soll | Faktor |
+Ist-Werte: Messung vom 29.11.2026 (`_research/facts.json`). Soll-Werte: **gemessen** am Prototyp
+in `site/` (`npm run verify`, `npm run a11y`, Lighthouse), nicht geschätzt.
+
+| Kennzahl | Ist | Soll (gemessen) | Faktor |
 | --- | --- | --- | --- |
 | Erreichbarkeit (Seite statt Login) | 72,5 % der Aufrufe | 100 % | – |
-| Transportverschlüsselung | HTTPS → **HTTP** | HTTPS erzwungen, HSTS | – |
-| Seitengewicht Startseite (Desktop) | ~3.100 KB | ≤ 60 KB | **~50 ×** |
-| Größtes Einzelasset | 2.461 KB (PNG) | 0 KB Bild above the fold | – |
-| JavaScript | 494 KB, 11 Bibliotheken (u. a. jQuery 1.7) | **0 KB** | – |
-| CSS | 79 KB aus 5 Dateien | ~15 KB, 1 Datei | 5 × |
+| Transportverschlüsselung | HTTPS → **HTTP** | HTTPS erzwungen, HSTS (`max-age=31536000`) | – |
+| Seitengewicht (HTML + CSS + Assets) | ~3.100 KB | **24–32 KB** | **~100 ×** |
+| Größtes Einzelasset | 2.461 KB (PNG-Hero) | 16,8 KB (CSS); Hero ohne Bild | – |
+| JavaScript | 494 KB, 11 Bibliotheken (jQuery 1.7 u. a.) | **0 Byte** | – |
+| CSS | 79 KB aus 5 Dateien | 16,8 KB, 1 Datei | 5 × |
 | Externe Requests | ~19 (strato-editor.com, web4business) | **0** | – |
-| TTFB | 1,06–1,55 s | < 200 ms (statisch, Cache) | ~7 × |
-| HTTP-Protokoll | HTTP/1.1 | HTTP/2 oder /3 (hostabhängig) | – |
-| Cookies vor Einwilligung | 2 (`beng_lb_node`, `beng_proxy_session`) | 0 | – |
+| TTFB | 1,06–1,55 s | statisch (kein Server-Rendering) | – |
+| LCP mobil (Lighthouse, lokal) | – | **~0,9 s** | – |
+| CLS | – | **0,000** | – |
+| Lighthouse mobil | – | **100 / 100 / 100 / 100** | – |
+| Cookies vor Einwilligung | 2 | **0** | – |
 | Cookie-Banner | vorhanden, verdeckt Inhalt | nicht nötig | – |
-| Security-Header | keine | HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` | – |
-| Canonical | fremde Domain (`15761594454.web4business.net`) | eigene Domain, selbstreferenziell | – |
-| Meta-Description | 1 × für alle 28 Seiten | 15 × individuell | – |
+| Security-Header | keine | HSTS, CSP (ohne Fremdquellen), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` | – |
+| Canonical | fremde Domain (`15761594454.web4business.net`) | eigene Domain, selbstreferenziell (17 Seiten geprüft) | – |
+| Meta-Description | 1 × für alle 28 Seiten | 17 × individuell, 140–160 Zeichen | – |
 | `<h1>` pro Seite | 2–3 | genau 1 | – |
 | `lang`-Attribut | fehlt | `de` | – |
-| Strukturierte Daten | keine | `Notary`, `Person`, `BreadcrumbList` | – |
-| Favicon | leeres `data:`-URI | SVG + PNG + Apple-Touch | – |
-| 404-Seite | 236 Byte Serverfehler | gebrandet, mit Wegen zurück | – |
-| Alt-URLs | – | 23 × 301 auf neue Ziele | – |
-| Defekte externe Links | 4 | 0 (CI-geprüft) | – |
-| Barrierefreiheit: Fokus | `a{outline:0}` | sichtbarer 3-px-Ring | – |
-| Barrierefreiheit: Bilder | 15 × `alt=""` | SVG-Deko `aria-hidden`, Inhaltsbilder beschrieben | – |
-| Barrierefreiheit: Landmarks | keine | `header/nav/main/footer` + Skip-Link | – |
-| Mobile 390 px | horizontal abgeschnitten | vollständig, 1 Spalte, kein H-Scroll | – |
+| Strukturierte Daten | keine | `Notary`, `Person`, `BreadcrumbList` (valides JSON, CI-geprüft) | – |
+| Favicon | leeres `data:`-URI | SVG + Apple-Touch-PNG | – |
+| 404-Seite | 236 Byte Serverfehler | gebrandet, 3 Wege zurück | – |
+| Alt-URLs | – | **25 × 301** (gegen Apache getestet) | – |
+| Defekte externe Links | 4 | 0 (Wochenlauf) | – |
+| Barrierefreiheit | `a{outline:0}`, keine Landmarks, `alt=""` | axe/WCAG 2.2 AA: **0 Verstöße** in 2 Viewports, 3-px-Fokusring, Skip-Link | – |
+| Mobile 390 px | horizontal abgeschnitten | kein H-Scroll (per CDP gemessen: `scrollWidth = 390`) | – |
 | Datenschutzseite | keine (Link → Impressum) | eigene, zustandsbezogene Seite | – |
 | ODR-Hinweis | toter Link (404) | ersetzt, mit Rechtsstand 07/2025 | – |
-| Pflege | Baukasten-Editor, Änderungen unsichtbar | Datei + Commit + CI | – |
-| Deployment | Klicks im Anbieter-Panel | Pipeline, reproduzierbar, Rollback | – |
+| Pflege | Baukasten-Editor, Änderungen unsichtbar | Datei + Commit + CI-Gates | – |
+| Deployment | Klicks im Anbieter-Panel | Pipeline, reproduzierbar, Rollback = Tag | – |
 | Abhängigkeit vom Anbieter | vollständig (Domain → Fremdhost, canonical → Fremddomain) | keine (reine Dateien) | – |
-
----
 
 ## 3. Was sich für wen ändert
 

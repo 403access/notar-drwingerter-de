@@ -1,0 +1,104 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Zielumgebung"
+        type: choice
+        options: [staging, production]
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.event.inputs.target || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Prüfen, deployen, Smoke-Test
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.target || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Kein Deploy ohne grüne Gates — auch beim Push auf main.
+      - name: Gates
+        run: |
+          npm run lint:html
+          npm run lint:css
+          npm run budget
+          npm run check:links
+
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Deploy per SFTP
+        env:
+          TARGET: ${{ github.event.inputs.target || 'staging' }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT || '22' }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_PATH_STAGING: ${{ secrets.SFTP_PATH_STAGING }}
+          SFTP_PATH_PRODUCTION: ${{ secrets.SFTP_PATH_PRODUCTION }}
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = "production" ]; then
+            DEST="$SFTP_PATH_PRODUCTION"
+          else
+            DEST="$SFTP_PATH_STAGING"
+          fi
+          if [ -z "${DEST:-}" ]; then
+            echo "::error::Kein Zielpfad für $TARGET gesetzt (Secrets SFTP_PATH_*)."
+            exit 1
+          fi
+          echo "Deploy nach $SFTP_HOST:$DEST ($TARGET)"
+          lftp -c "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            set net:timeout 20;
+            set mirror:parallel-transfer-count 2;
+            open -u \"$SFTP_USER\",\"$SFTP_PASSWORD\" -p $SFTP_PORT sftp://$SFTP_HOST;
+            mirror --reverse --delete --verbose --exclude-glob .DS_Store \
+              --exclude-glob README.md --exclude-glob '*/README.md' ./site/ $DEST;
+            bye"
+
+      - name: Smoke-Test
+        env:
+          TARGET: ${{ github.event.inputs.target || 'staging' }}
+          SMOKE_URL_STAGING: ${{ vars.SMOKE_URL_STAGING }}
+          SMOKE_URL_PRODUCTION: ${{ vars.SMOKE_URL_PRODUCTION }}
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = "production" ]; then BASE="${SMOKE_URL_PRODUCTION:-https://notar-drwingerter.de}"; else BASE="${SMOKE_URL_STAGING}"; fi
+          if [ -z "${BASE:-}" ]; then echo "Kein Smoke-Ziel gesetzt — übersprungen."; exit 0; fi
+          echo "Smoke-Test gegen $BASE"
+          curl -fsS -o /dev/null "$BASE/"
+          curl -fsS -o /dev/null "$BASE/leistungen/immobilien/"
+          curl -fsS -o /dev/null "$BASE/notariat/"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/LEISTUNGEN/IMMOBILIEN/")" = "301"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$BASE/diese-seite-gibt-es-nicht/")" = "404"
+          bash tools/check-redirects.sh "$BASE"
+
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          {
+            echo "### Deploy ${{ job.status }}"
+            echo ""
+            echo "- Ziel: ${{ github.event.inputs.target || 'staging' }}"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo "- Artefakt: \`site/\` (kein Build)"
+          } >> "$GITHUB_STEP_SUMMARY"

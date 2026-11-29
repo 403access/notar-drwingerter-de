@@ -16,7 +16,7 @@
 | Z2 | Vertrauen in 5 Sekunden | Name, Funktion, Ort, Telefonnummer im ersten Viewport (mobil) |
 | Z3 | Rechtssicherheit | Impressum + Datenschutz vollständig, keine falschen Aussagen, keine Drittanbieter |
 | Z4 | Geschwindigkeit | ≤ 60 KB HTML+CSS pro Seite, LCP < 1,5 s mobil, 0 externe Requests |
-| Z5 | Barrierefreiheit | WCAG 2.2 AA, axe/pa11y 0 Verstöße, voll per Tastatur bedienbar |
+| Z5 | Barrierefreiheit | WCAG 2.2 AA, axe 0 Verstöße (Desktop + Mobil), voll per Tastatur bedienbar |
 | Z6 | Auffindbarkeit | Saubere Canonicals, je Seite eigener Title/Description, `Notary`-JSON-LD, Sitemap |
 | Z7 | Pflegbarkeit | Inhaltsänderung = eine HTML-Datei bearbeiten, ein Commit, CI prüft, Deploy |
 | Z8 | Datenschutz by Design | Keine Cookies, kein Tracking, keine Einbettungen → kein Banner nötig |
@@ -190,7 +190,7 @@ site/                         ← genau das, was auf den Server geht
 
 | Entscheidung | Begründung | Verworfene Alternative |
 | --- | --- | --- |
-| Reines HTML/CSS, **0 Byte JavaScript** | Navigation funktioniert mit `<details>/<summary>` ohne Skript; nichts, was brechen kann | Mini-JS für Menü (unnötig), Framework (unverhältnismäßig) |
+| Reines HTML/CSS, **0 Byte JavaScript** | Die Navigation ist eine umbrechende Linkliste — auf dem Handy zweizeilig, ohne Menü-Knopf. Nichts, was brechen kann | Hamburger-Menü mit JS, `<details>`-Konstruktion, Framework |
 | Eine CSS-Datei, kein Build-Schritt | 14 KB einmalig, danach aus dem Cache; jeder kann die Seite mit einem Texteditor ändern | Tailwind/Sass (Toolchain ohne Nutzen), Critical-CSS-Inlining (Komplexität) |
 | Verzeichnis-URLs mit `index.html` | funktioniert auf Apache, Netlify, Caddy, GitHub Pages identisch | `.html`-Endungen (unschön, Redirect-Aufwand) |
 | Server-Konfiguration in `.htaccess` | Strato läuft auf Apache; Header/Redirects ohne Panel-Gefummel versioniert | Panel-Klicks (nicht reproduzierbar) |
@@ -221,7 +221,7 @@ halbfertige Attrappe.
 * Touch-Ziele ≥ 44 × 44 px, Fließtext ≥ 16 px, `prefers-reduced-motion` respektiert.
 * Tabellen nur für Tabellen (Öffnungszeiten) mit `<th scope="row">`.
 * Formulare gibt es nicht — also auch keine Label-/Fehlermeldungsprobleme.
-* Getestet mit Tastatur, Screenreader-Stichprobe, axe/pa11y in CI.
+* Getestet mit Tastatur, Screenreader-Stichprobe, axe (Desktop + Mobil) in CI.
 
 ### Performance-Budget (CI-erzwungen)
 

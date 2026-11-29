@@ -1,0 +1,9 @@
+# Links, die beim wöchentlichen Check bewusst ignoriert werden.
+# Bitte nur mit Begründung ergänzen.
+
+# Microsoft blockt automatisierte Zugriffe (403), die Seiten sind aber erreichbar.
+https://privacy.microsoft.com/de-de/privacystatement/
+https://www.microsoft.com/en-us/maps/product/terms
+
+# Handelsregister antwortet Bots mit 400 (Session-Cookie nötig).
+https://www.handelsregister.de/

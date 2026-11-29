@@ -54,7 +54,7 @@ Wird bei Beauftragung des Relaunch vollständig angerechnet.
 | 1.4 | Inhalte | Übernahme und redaktionelle Straffung der vorhandenen Texte, Struktur, Bildplatz-Konzept | 1,5 PT | 900 € |
 | 1.5 | Rechtstexte | Impressum nach § 5 DDG (inkl. Kammer, Aufsicht, Berufsrecht, Haftpflicht), eigenständige Datenschutzerklärung, Ersatz des ODR-Hinweises | 1 PT | 700 € |
 | 1.6 | SEO | Titles/Descriptions je Seite, Canonicals, Open Graph, `Notary`-JSON-LD, Sitemap, robots.txt, 301-Map aller Alt-URLs | 1 PT | 700 € |
-| 1.7 | Barrierefreiheit | WCAG 2.2 AA, Tastaturbedienung, Kontraste, Landmarks, Skip-Link, Prüfung mit axe/pa11y | 1 PT | 700 € |
+| 1.7 | Barrierefreiheit | WCAG 2.2 AA, Tastaturbedienung, Kontraste, Landmarks, Skip-Link, Prüfung mit axe (Desktop und Mobil) | 1 PT | 700 € |
 | 1.8 | CI & Deployment | Pipeline (HTML-Validierung, CSS-Lint, Linkcheck, A11y, Performance-Budgets), Staging, automatisches Deployment, Rollback | 1 PT | 800 € |
 | 1.9 | Übergabe | Übergabeprotokoll, Pflege-Anleitung, Einweisung (60 Min., Videoaufzeichnung) | 0,5 PT | 400 € |
 | | **Summe Relaunch** | | **13,5 PT** | **9.000 €** |

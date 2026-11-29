@@ -20,9 +20,13 @@ ServerSignature Off
 
   # --- 1. Kanonische Adresse: HTTPS erzwingen, www auf Apex -----------------
   # Ein einziger 301, damit Suchmaschinen und Browser nicht durch Ketten laufen.
-  RewriteCond %{HTTPS} !=on [OR]
-  RewriteCond %{HTTP_HOST} ^www\. [NC]
-  RewriteRule ^ https://notar-drwingerter.de%{REQUEST_URI} [R=301,L,NE]
+  # Der Testserver (tools/httpd-test.conf, CI-Job "serverregeln") startet Apache mit
+  # -D SKIP_CANONICAL, weil er ohne TLS läuft. In Produktion ist das Flag nicht gesetzt.
+  <IfDefine !SKIP_CANONICAL>
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://notar-drwingerter.de%{REQUEST_URI} [R=301,L,NE]
+  </IfDefine>
 
   # --- 2. Baukasten-Artefakte entfernen (intern, ohne Redirect) ------------
   # /NOTARIAT/ANFAHRT/index.php/;focus=...  ->  /NOTARIAT/ANFAHRT/
