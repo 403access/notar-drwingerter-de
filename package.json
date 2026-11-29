@@ -11,7 +11,9 @@
     "check:links": "node tools/check-links.mjs",
     "verify": "npm run lint:html && npm run lint:css && npm run budget && npm run check:links",
     "a11y": "node tools/a11y.mjs",
-    "lhci": "lhci autorun --config=.lighthouserc.json"
+    "lhci": "lhci autorun --config=.lighthouserc.json",
+    "preview": "node tools/build-preview.mjs && node tools/check-noindex.mjs",
+    "preview:serve": "python3 -m http.server 8081 --directory _preview"
   },
   "devDependencies": {
     "@lhci/cli": "^0.14.0",

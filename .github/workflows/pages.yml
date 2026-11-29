@@ -1,0 +1,75 @@
+name: Pages-Vorschau (noindex)
+
+# Veröffentlicht site/ als Vorschau auf GitHub Pages — absichtlich NICHT indexierbar.
+# Produktion läuft weiter über deploy.yml (SFTP) bzw. den späteren Host.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Vorschau bauen und prüfen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Gates
+        run: |
+          npm run lint:html
+          npm run lint:css
+          npm run budget
+          npm run check:links
+
+      - name: Vorschau-Artefakt bauen
+        run: node tools/build-preview.mjs
+
+      - name: Sicherstellen, dass nichts indexierbar ist
+        run: node tools/check-noindex.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _preview
+
+  deploy:
+    name: Auf GitHub Pages veröffentlichen
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Zusammenfassung
+        run: |
+          {
+            echo "### Vorschau veröffentlicht"
+            echo ""
+            echo "- URL: ${{ steps.deployment.outputs.page_url }}"
+            echo "- **Indexierung: deaktiviert** (`robots.txt` = Disallow: /, jede Seite `noindex,nofollow`)"
+            echo "- Commit: \`${{ github.sha }}\`"
+            echo ""
+            echo "Hinweis: GitHub Pages unterstützt keine `.htaccess` — die 301-Weiterleitungen der"
+            echo "Alt-URLs greifen erst auf dem Produktionshost."
+          } >> "$GITHUB_STEP_SUMMARY"
