@@ -65,6 +65,8 @@ Verantwortlich: **A** = Notariat, **D** = Dienstleister.
 - [ ] Uptime-Monitor aktiv (`/` und `/notariat/`), Alarm an Büro-Adresse
 - [ ] Baukasten-Zugang gesperrt oder dokumentiert (nicht gelöscht, 30 Tage)
 - [ ] Übergabeprotokoll unterschrieben, Zugänge im Passwortmanager des Notariats
+- [ ] GitHub-Pages-Vorschau deaktiviert oder auf `noindex` belassen (`05` §9) — keine zweite
+      indexierbare Kopie der Website
 
 ## 6. Rollback (wenn nötig)
 

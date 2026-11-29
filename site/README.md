@@ -22,6 +22,15 @@ site/
 ├── impressum/ datenschutz/ barrierefreiheit/
 ```
 
+## Vorschau bauen (GitHub Pages, noindex)
+
+```bash
+npm run preview        # erzeugt _preview/ mit noindex, gesperrter robots.txt, ohne Sitemap
+npm run preview:serve  # http://localhost:8081
+```
+
+`_preview/` ist ein **Artefakt**, kein Quelltext: Änderungen immer in `site/` machen.
+
 ## Lokal ansehen
 
 ```bash

@@ -4,6 +4,10 @@ Neustart des Webauftritts von **Notar Dr. Alexander Wingerter**, Uhlandstraße 2
 reine Statik (HTML/CSS, **0 Byte JavaScript**), kein Framework, kein Build-Step, kein Tracking,
 kein Cookie-Banner — und **keine externen Requests** beim Seitenaufruf.
 
+> **Vorschau (indexierungssicher):** <https://403access.github.io/notar-drwingerter-de/>
+> — `noindex,nofollow` auf allen Seiten, `robots.txt` mit `Disallow: /`, Sitemap entfernt.
+> Details: `docs/05-hosting-und-uebergabe.md` §9.
+
 > **Status:** Entwurf / Angebot. `site/` ist ein vollständiger, technisch geprüfter Prototyp mit den
 > *echten* Inhalten der Bestandsseite (Texte übernommen, redaktionell gestrafft). Vor Livegang:
 > Freigabe durch den Notar, rechtliche Prüfung (Impressum/Datenschutz), Fotoproduktion optional.
@@ -58,6 +62,7 @@ npm run verify      # html-validate, stylelint, Budgets, interne Links/Anker/Can
 npm run a11y        # axe (WCAG 2.2 AA) in Desktop- und Mobil-Viewport
 npm run lhci        # Lighthouse-Budgets
 bash tools/check-redirects.sh http://127.0.0.1:8090   # mit tools/httpd-test.conf
+npm run preview     # _preview/ bauen (noindex) und prüfen
 ```
 
 ## Grundsätze

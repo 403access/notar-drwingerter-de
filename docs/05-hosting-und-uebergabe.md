@@ -369,3 +369,59 @@ Bestand; die neuen URLs sind durchgehend klein.
 4. **Datenschutzbeauftragter:** Ist die im Impressum genannte Person (Dr. Frank Tykwer) noch bestellt?
 5. **E-Mail-Härtung:** Wer darf DMARC/DKIM setzen (NotarNet)? Empfehlung E6.
 6. **Hosting-Standort für den Datenschutztext:** exakter Anbieter + Verarbeitungsort (für Art. 13 DSGVO).
+
+---
+
+## 9. Vorschau-Deployment über GitHub Pages (indexierungssicher)
+
+Für Freigaben, Abnahmen und Screen-Shares gibt es eine öffentlich erreichbare, aber **bewusst
+nicht indexierbare** Vorschau:
+
+**URL:** <https://403access.github.io/notar-drwingerter-de/>
+**Repository:** <https://github.com/403access/notar-drwingerter-de> (öffentlich)
+
+### Wie sie gebaut wird
+
+```
+push auf main
+   └─ .github/workflows/pages.yml
+        ├─ npm ci + Gates (HTML, CSS, Budgets, Links)
+        ├─ node tools/build-preview.mjs      site/ → _preview/
+        ├─ node tools/check-noindex.mjs      Abbruch, wenn irgendetwas indexierbar wäre
+        ├─ actions/upload-pages-artifact     _preview/
+        └─ actions/deploy-pages              → github.io/…
+```
+
+`tools/build-preview.mjs` verändert **nur die Kopie** `_preview/`, `site/` bleibt unberührt:
+
+| Maßnahme | Wirkung |
+| --- | --- |
+| `<meta name="robots" content="noindex,nofollow">` auf allen 18 Seiten | kein Index, kein Folgen von Links |
+| `robots.txt` → `User-agent: * / Disallow: /` | Crawler werden gar nicht erst eingeladen |
+| `sitemap.xml` entfernt | keine Einladung zur Indexierung |
+| sichtbarer Streifen „Vorschauversion – nicht für Suchmaschinen freigegeben" | keine Verwechslung mit der Live-Seite |
+| `.nojekyll` | keine Nachbearbeitung durch Jekyll |
+
+Zusätzlich prüft `tools/check-noindex.mjs` **vor** dem Upload jede Seite und die `robots.txt` und
+bricht den Build ab, wenn eine Zusicherung fehlt. Ein versehentlich indexierbarer Deploy ist damit
+technisch ausgeschlossen, nicht nur „gewollt".
+
+### Grenzen von GitHub Pages
+
+| Fehlt | Konsequenz | Ersatz |
+| --- | --- | --- |
+| `.htaccess` wird ignoriert | **301-Map der Alt-URLs greift nicht**, `/LEISTUNGEN/IMMOBILIEN/` liefert 404 | erst auf dem Produktionshost; dort getestet (36 Checks) |
+| keine eigenen Header | kein HSTS, keine CSP im Preview | Produktion |
+| kein Passwortschutz | wer die URL kennt, sieht die Seite | Link nur gezielt weitergeben; bei Bedarf Cloudflare Access oder Netlify Password |
+| privates Repository | Pages ist bei privaten Repos nur mit GitHub Pro/Team verfügbar | Repo öffentlich lassen (Inhalte sind ohnehin öffentlich) oder Cloudflare Pages |
+
+`noindex` ist eine **Bitte an Suchmaschinen**, keine Zugangskontrolle. Wer vertrauliche Inhalte
+schützen will, braucht Authentifizierung — hier ist nichts Vertrauliches enthalten (es sind die
+Inhalte der bestehenden, öffentlichen Website).
+
+### Abschalten
+
+* Vorschau pausieren: Repository → Settings → Pages → „Unpublish", oder den Workflow `pages.yml`
+  deaktivieren (`gh workflow disable`).
+* Nach dem Livegang: `pages.yml` löschen oder auf `workflow_dispatch` beschränken, damit keine
+  zweite Kopie der Website parallel existiert (Duplicate-Content-Risiko, auch mit `noindex`).
