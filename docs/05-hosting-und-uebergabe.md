@@ -396,9 +396,10 @@ push auf main
 
 | Maßnahme | Wirkung |
 | --- | --- |
-| `<meta name="robots" content="noindex,nofollow">` auf allen 18 Seiten | kein Index, kein Folgen von Links |
-| `robots.txt` → `User-agent: * / Disallow: /` | Crawler werden gar nicht erst eingeladen |
+| `<meta name="robots" content="noindex,nofollow">` auf allen 18 Seiten | **die wirksame Sperre**: kein Index, kein Folgen von Links |
+| `robots.txt` → `User-agent: * / Disallow: /` | höflich, aber bei Projektseiten **nicht autoritativ** (Crawler lesen `robots.txt` nur auf Host-Ebene, also `403access.github.io/robots.txt` — dort sind wir nicht) |
 | `sitemap.xml` entfernt | keine Einladung zur Indexierung |
+| root-absolute Pfade auf `/notar-drwingerter-de/` umgeschrieben | sonst wären CSS, Favicon und Navigation auf der Projektseite 404 |
 | sichtbarer Streifen „Vorschauversion – nicht für Suchmaschinen freigegeben" | keine Verwechslung mit der Live-Seite |
 | `.nojekyll` | keine Nachbearbeitung durch Jekyll |
 
@@ -414,6 +415,9 @@ technisch ausgeschlossen, nicht nur „gewollt".
 | keine eigenen Header | kein HSTS, keine CSP im Preview | Produktion |
 | kein Passwortschutz | wer die URL kennt, sieht die Seite | Link nur gezielt weitergeben; bei Bedarf Cloudflare Access oder Netlify Password |
 | privates Repository | Pages ist bei privaten Repos nur mit GitHub Pro/Team verfügbar | Repo öffentlich lassen (Inhalte sind ohnehin öffentlich) oder Cloudflare Pages |
+
+Kurz: die Meta-Angabe schützt, die `robots.txt` an dieser Stelle nicht. Beides ist eingebaut, weil
+die Datei beim Umzug auf eine eigene Domain (dann `/robots.txt` im Root) sofort greift.
 
 `noindex` ist eine **Bitte an Suchmaschinen**, keine Zugangskontrolle. Wer vertrauliche Inhalte
 schützen will, braucht Authentifizierung — hier ist nichts Vertrauliches enthalten (es sind die

@@ -18,6 +18,11 @@ const ROOT = new URL("..", import.meta.url).pathname;
 const SRC = join(ROOT, "site");
 const OUT = join(ROOT, "_preview");
 
+// GitHub Pages liefert Projektseiten unter /<repo>/. Alle root-absoluten Pfade
+// (href="/…", src="/…") müssen deshalb mit diesem Präfix versehen werden, sonst
+// zeigen CSS, Favicon und Navigation ins Leere.
+const BASE = process.env.PREVIEW_BASE || "/notar-drwingerter-de/";
+
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
@@ -40,6 +45,12 @@ for (const file of walk(OUT).filter((f) => extname(f) === ".html")) {
   html = html.replace(/[ \t]*<meta name="robots"[^>]*>\n?/gi, "");
   html = html.replace(/<\/title>/i, '</title>\n<meta name="robots" content="noindex,nofollow">');
   html = html.replace(/<body([^>]*)>/i, `<body$1>\n${BANNER}`);
+
+  // Root-absolute Pfade auf das Projekt-Präfix umschreiben (idempotent, nur einmal).
+  if (BASE !== "/") {
+    const prefix = BASE.replace(/\/$/, "");
+    html = html.replace(/(href|src)="\/(?!\/)/g, `$1="${prefix}/`);
+  }
 
   writeFileSync(file, html);
   pages++;
@@ -82,4 +93,6 @@ writeFileSync(
 `,
 );
 
-console.log(`Vorschau gebaut: ${relative(ROOT, OUT)}/ — ${pages} Seiten mit noindex, robots.txt gesperrt.`);
+console.log(
+  `Vorschau gebaut: ${relative(ROOT, OUT)}/ — ${pages} Seiten mit noindex, Pfad-Präfix "${BASE}", robots.txt gesperrt.`,
+);

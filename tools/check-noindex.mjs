@@ -37,6 +37,15 @@ for (const f of htmlFiles) {
     problems.push(`${page}: mehrere robots-Metas`);
   }
   if (!html.includes("preview-note")) problems.push(`${page}: Vorschau-Hinweis fehlt`);
+
+  // Projektseiten liegen unter /<repo>/ — root-absolute Pfade würden 404 liefern.
+  const base = (process.env.PREVIEW_BASE || "/notar-drwingerter-de/").replace(/\/$/, "");
+  const rootAbsolute = [...html.matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)]
+    .map((m) => m[1])
+    .filter((u) => !u.startsWith(base + "/") && u !== base);
+  if (rootAbsolute.length) {
+    problems.push(`${page}: Pfade ohne Projekt-Präfix ${base}/ → ${rootAbsolute.slice(0, 3).join(", ")}`);
+  }
 }
 
 const robotsTxt = existsSync(join(OUT, "robots.txt")) ? readFileSync(join(OUT, "robots.txt"), "utf8") : "";
