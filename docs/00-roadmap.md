@@ -81,9 +81,13 @@ externen Requests, Tastaturbedienung vollständig.
 | C2 | Deployment: Staging- und Produktions-Deploy per SFTP aus GitHub Actions, Secrets, Dry-Run | `.github/workflows/deploy.yml` | 1 | C1 | ✅ (aktiv nach Secrets) |
 | C3 | Server-Konfiguration: HTTPS erzwingen, Security-Header, Caching, 404, **301-Map aller Alt-URLs** | `site/.htaccess` | 0,5 | B2 | ✅ |
 | C4 | Betrieb: Uptime-Monitoring, Backup-/Wiederherstellungsprozess, Änderungsprozess, Verantwortlichkeiten | `docs/05-…md` §7 | 0,5 | C2 | 🟨 |
+| C5 | Vorschau-Deployment über GitHub Pages, **indexierungssicher** (noindex-Guard im Build) | `.github/workflows/pages.yml`, `tools/build-preview.mjs` | 0,5 | C1 | ✅ |
 
 **Abnahme:** Ein Merge auf `main` deployt nach grüner Pipeline; jede Alt-URL liefert 301 auf die
 passende neue URL; Rollback in < 5 Minuten möglich.
+
+Vorschau: <https://403access.github.io/notar-drwingerter-de/> — `noindex,nofollow` auf jeder Seite,
+`robots.txt` gesperrt, Sitemap entfernt, Guard `tools/check-noindex.mjs` vor jedem Upload.
 
 ---
 
