@@ -1,0 +1,101 @@
+# Notar Dr. Alexander Wingerter — Apache-Konfiguration
+# Gehört in das Web-Root, direkt neben index.html.
+# Getestet gegen Apache 2.4 (STRATO Webhosting). Bei anderen Hostern: äquivalente
+# Regeln in der jeweiligen Konfiguration abbilden (siehe docs/05-hosting-und-uebergabe.md).
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ServerSignature Off
+
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+  AddType application/xml .xml
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # --- 1. Kanonische Adresse: HTTPS erzwingen, www auf Apex -----------------
+  # Ein einziger 301, damit Suchmaschinen und Browser nicht durch Ketten laufen.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://notar-drwingerter.de%{REQUEST_URI} [R=301,L,NE]
+
+  # --- 2. Baukasten-Artefakte entfernen (intern, ohne Redirect) ------------
+  # /NOTARIAT/ANFAHRT/index.php/;focus=...  ->  /NOTARIAT/ANFAHRT/
+  RewriteRule ^(.+?)/index\.php(/.*)?$ /$1/ [L]
+  RewriteRule ^index\.php(/.*)?$ / [L]
+
+  # --- 3. Alt-URLs (CM4all, GROSSSCHREIBUNG) auf neue Pfade ----------------
+  # Neue URLs sind durchgehend klein geschrieben, daher kollidiert hier nichts.
+  RewriteRule ^HOME/?$                              /                                        [R=301,L]
+  RewriteRule ^NOTAR/?$                             /notar/                                  [R=301,L]
+  RewriteRule ^NOTAR/DR-ALEXANDER-WINGERTER/?$      /notar/                                  [R=301,L]
+  RewriteRule ^NOTAR/MITARBEITER/?$                 /notar/team/                             [R=301,L]
+  RewriteRule ^LEISTUNGEN/?$                        /leistungen/                             [R=301,L]
+  RewriteRule ^LEISTUNGEN/IMMOBILIEN/?$             /leistungen/immobilien/                  [R=301,L]
+  RewriteRule ^LEISTUNGEN/UNTERNEHMEN/?$            /leistungen/unternehmen/                 [R=301,L]
+  RewriteRule ^LEISTUNGEN/VERERBEN/?$               /leistungen/vererben/                    [R=301,L]
+  RewriteRule ^LEISTUNGEN/SCHENKEN/?$               /leistungen/schenken/                    [R=301,L]
+  RewriteRule ^LEISTUNGEN/FAMILIE/?$                /leistungen/familie/                     [R=301,L]
+  RewriteRule ^LEISTUNGEN/NOTFALLVORSORGE/?$        /leistungen/notfallvorsorge/             [R=301,L]
+  RewriteRule ^KOSTEN/?$                            /kosten/                                 [R=301,L]
+  RewriteRule ^KOSTEN/BERECHNUNG/?$                 /kosten/#berechnung                      [R=301,L,NE]
+  RewriteRule ^KOSTEN/BEISPIELE/?$                  /kosten/#beispiele                       [R=301,L,NE]
+  RewriteRule ^NOTARIAT/?$                          /notariat/                               [R=301,L]
+  RewriteRule ^NOTARIAT/OeFFNUNGSZEITEN/?$          /notariat/#oeffnungszeiten               [R=301,L,NE]
+  RewriteRule ^NOTARIAT/OEFFNUNGSZEITEN/?$          /notariat/#oeffnungszeiten               [R=301,L,NE]
+  RewriteRule ^NOTARIAT/ANFAHRT/?$                  /notariat/#anfahrt                       [R=301,L,NE]
+  RewriteRule ^NOTARIAT/KONTAKTFORMULAR/?$          /notariat/#kontakt                       [R=301,L,NE]
+  RewriteRule ^LINKS/?$                             /links/                                  [R=301,L]
+  RewriteRule ^LINKS/REGISTER/?$                    /links/#register                         [R=301,L,NE]
+  RewriteRule ^LINKS/STANDESORGANISATIONEN/?$       /links/#organisationen                   [R=301,L,NE]
+  RewriteRule ^LINKS/WEITERE-NUeTZLICHE-ADRESSEN/?$ /links/#weitere                          [R=301,L,NE]
+  RewriteRule ^LINKS/WEITERE-NUETZLICHE-ADRESSEN/?$ /links/#weitere                          [R=301,L,NE]
+  RewriteRule ^FORMULARE1/?$                        /formulare/                              [R=301,L]
+  RewriteRule ^FORMULARE/?$                         /formulare/                              [R=301,L]
+  RewriteRule ^IMPRESSUM/?$                         /impressum/                              [R=301,L]
+  RewriteRule ^DATENSCHUTZ/?$                       /datenschutz/                            [R=301,L]
+</IfModule>
+
+# --- 4. Sicherheits-Header ------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; manifest-src 'self'"
+  Header always unset X-Powered-By
+
+  # HTML nie cachen (Änderungen sollen sofort sichtbar sein), Assets lange.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                 "access plus 0 seconds"
+  ExpiresByType text/css                  "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/avif                "access plus 1 year"
+  ExpiresByType text/plain               "access plus 1 day"
+  ExpiresByType application/xml           "access plus 1 day"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/xml image/svg+xml
+</IfModule>
+
+# --- 5. Fehlerseite -------------------------------------------------------
+ErrorDocument 404 /404.html

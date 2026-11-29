@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Notariat Dr. Alexander Wingerter">
+  <rect width="64" height="64" rx="11" fill="#152a45"/>
+  <path d="M15 19 23 45 32 25 41 45 49 19" fill="none" stroke="#c9a961" stroke-width="4.4" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="15" y="52" width="34" height="1.8" fill="#c9a961"/>
+</svg>

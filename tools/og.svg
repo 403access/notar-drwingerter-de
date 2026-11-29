@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b3557"/>
+      <stop offset="0.55" stop-color="#152a45"/>
+      <stop offset="1" stop-color="#101f34"/>
+    </linearGradient>
+    <pattern id="grid" width="104" height="104" patternUnits="userSpaceOnUse">
+      <path d="M104 0H0V104" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="80" y="96" width="64" height="3" fill="#c9a961"/>
+  <text x="80" y="152" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="6" fill="#cfd8e4">NOTARIAT HEILBRONN</text>
+  <text x="80" y="278" font-family="Georgia, 'Times New Roman', serif" font-size="76" fill="#f7f5ef">Dr. Alexander Wingerter</text>
+  <text x="80" y="336" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#c9a961">Notar</text>
+  <rect x="80" y="404" width="1040" height="1" fill="#ffffff" fill-opacity="0.18"/>
+  <text x="80" y="462" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#dbe3ec">Immobilien · Unternehmen · Vererben · Vorsorge</text>
+  <text x="80" y="552" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#9fb0c4">Uhlandstraße 21 · 74072 Heilbronn · 07131 991000</text>
+  <path d="M1012 196 1046 300 1080 214 1114 300 1148 196" fill="none" stroke="#c9a961" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

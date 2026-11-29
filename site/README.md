@@ -1,0 +1,64 @@
+# site/ — die ausgelieferte Website
+
+Dieses Verzeichnis ist **exakt** das, was auf den Server gehört. Kein Build, kein Bundler,
+kein `dist/`. Wer eine Datei hier ändert, ändert die Website.
+
+## Struktur
+
+```
+site/
+├── index.html                 Startseite
+├── 404.html                   Fehlerseite
+├── .htaccess                  HTTPS, Header, Caching, 301-Map, 404
+├── robots.txt
+├── sitemap.xml
+├── assets/
+│   ├── css/style.css          eine Datei, alle Komponenten
+│   ├── img/                   favicon.svg, apple-touch-icon.png, og.png
+│   └── README.md              Bildvorgaben
+├── leistungen/{…}/index.html  sechs Leistungsseiten + Übersicht
+├── notar/{index,team/index}.html
+├── notariat/ formulare/ links/ kosten/
+├── impressum/ datenschutz/ barrierefreiheit/
+```
+
+## Lokal ansehen
+
+```bash
+cd site && python3 -m http.server 8080
+# → http://localhost:8080
+```
+
+Ein `file://`-Aufruf funktioniert teilweise, aber absolute Pfade (`/assets/…`) brauchen
+einen Server — deshalb immer über `http://localhost`.
+
+## Vor jeder Veröffentlichung
+
+```bash
+npm ci
+npm run verify      # HTML, CSS, Budgets, interne Links/Anker/Canonicals
+npm run a11y        # axe in Desktop- und Mobil-Viewport
+npm run lhci        # Lighthouse-Budgets
+```
+
+## Regeln für Änderungen
+
+1. **Keine externen Ressourcen.** Kein CDN, keine Web-Fonts, kein Tracking, keine Embeds.
+   Externe Ziele nur als `<a href>` (öffnet auf Klick).
+2. **Kein JavaScript.** Navigation und Layout funktionieren ohne; das bleibt so.
+3. **Jede Seite braucht:** `lang="de"`, genau eine `<h1>`, Title ≤ 60 Zeichen,
+   Description 140–160 Zeichen, selbstreferenziellen Canonical.
+4. **Bilder** nur mit `width`/`height` und `alt`; Budgets siehe `assets/README.md`.
+5. **Rechtstexte** enthalten `<!-- PRUEFEN -->`, solange sie nicht fachlich freigegeben sind.
+   Auf `main` bricht die Pipeline bei offenen Markern ab.
+6. **Neue Seite:** Ordner mit `index.html`, Eintrag in `sitemap.xml`, Link in Navigation *und*
+   Footer, danach `npm run check:links`.
+7. **Öffnungszeiten** stehen an drei Stellen: `index.html` (Hero-Karte + Kontaktabschnitt),
+   `notariat/index.html` (zwei Tabellen) und im JSON-LD in `index.html`. Alle prüfen.
+
+## Was hier bewusst fehlt
+
+* Kein Cookie-Banner (es werden keine Cookies gesetzt).
+* Kein Kontaktformular (siehe `docs/02-soll-konzept.md` §5, Kontaktwege).
+* Keine Karte als Einbettung (nur ein Link zu OpenStreetMap).
+* Keine Bildergalerie (keine Rechte, kein Nutzen).

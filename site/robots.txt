@@ -1,0 +1,8 @@
+# robots.txt — notar-drwingerter.de
+# Die Sitemap steht auf der eigenen Domain (nicht auf einer Baukasten-Subdomain).
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://notar-drwingerter.de/sitemap.xml

@@ -1,0 +1,24 @@
+{
+  "name": "notar-drwingerter-de",
+  "version": "2026.11.29",
+  "private": true,
+  "description": "Statische Website des Notariats Dr. Alexander Wingerter, Heilbronn. Kein Framework, kein Build.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --directory site",
+    "lint:html": "html-validate \"site/**/*.html\"",
+    "lint:css": "stylelint \"site/assets/css/*.css\"",
+    "budget": "node tools/check-budget.mjs",
+    "check:links": "node tools/check-links.mjs",
+    "verify": "npm run lint:html && npm run lint:css && npm run budget && npm run check:links",
+    "a11y": "node tools/a11y.mjs",
+    "lhci": "lhci autorun --config=.lighthouserc.json"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.14.0",
+    "axe-core": "^4.14.1",
+    "html-validate": "^9.7.1",
+    "puppeteer": "^9.1.1",
+    "stylelint": "^16.10.0",
+    "stylelint-config-standard": "^36.0.1"
+  }
+}
