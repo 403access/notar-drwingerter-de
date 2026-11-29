@@ -54,8 +54,19 @@ jobs:
           fi
           echo "Keine offenen PRUEFEN-Marker."
 
+      - name: Ziel konfiguriert?
+        id: cfg
+        env:
+          HOST: ${{ secrets.SFTP_HOST }}
+        run: |
+          if [ -n "${HOST:-}" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Hinweis, wenn kein Ziel konfiguriert ist
-        if: ${{ secrets.SFTP_HOST == '' }}
+        if: steps.cfg.outputs.configured != 'true'
         run: |
           {
             echo "### Produktions-Deploy übersprungen"
@@ -67,11 +78,11 @@ jobs:
           echo "::notice::Kein SFTP-Ziel konfiguriert — Deploy übersprungen."
 
       - name: lftp installieren
-        if: ${{ secrets.SFTP_HOST != '' }}
+        if: steps.cfg.outputs.configured == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
       - name: Deploy per SFTP
-        if: ${{ secrets.SFTP_HOST != '' }}
+        if: steps.cfg.outputs.configured == 'true'
         env:
           TARGET: ${{ github.event.inputs.target || 'staging' }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
@@ -103,7 +114,7 @@ jobs:
             bye"
 
       - name: Smoke-Test
-        if: ${{ secrets.SFTP_HOST != '' }}
+        if: steps.cfg.outputs.configured == 'true'
         env:
           TARGET: ${{ github.event.inputs.target || 'staging' }}
           SMOKE_URL_STAGING: ${{ vars.SMOKE_URL_STAGING }}
