@@ -50,7 +50,7 @@ Dazu kommen ein 2,4-MB-Bild auf jeder Seite, eine Datenschutzerklärung, die ein
 Übertragung behauptet, und ein toter EU-ODR-Link.
 
 Punkt 1 und 2 lassen sich unabhängig von allem anderen sofort beheben. Für den Rest habe ich einen
-Entwurf mitgebracht: 15 Seiten, statisch, ohne Cookies und ohne Banner, auf dem Handy in unter einer
+Entwurf mitgebracht: 17 Seiten, statisch, ohne Cookies und ohne Banner, auf dem Handy in unter einer
 Sekunde — inklusive vollständigem Impressum, eigener Datenschutzseite und Weiterleitungen für alle
 alten Adressen, damit Ihre bisherige Auffindbarkeit erhalten bleibt.
 

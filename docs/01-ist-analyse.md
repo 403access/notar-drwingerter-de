@@ -251,7 +251,7 @@ Sprache. Für eine öffentlich erreichbare Seite eines Berufsträgers ist das un
 * **Kein „Baukasten-Update".** Die Probleme (Redirect-Kette, canonical, Login-Maske, 2,4-MB-Bild)
   sind Folgen der Architektur, nicht der Einstellungen. Ein Redesign im selben System reproduziert
   sie beim nächsten Umbau.
-* **Kein WordPress „weil man das kennt".** Ein Notariat braucht 15 Seiten, die sich selten ändern.
+* **Kein WordPress „weil man das kennt".** Ein Notariat braucht 17 Seiten, die sich selten ändern.
   Ein CMS bringt Plugin-Updates, Datenbank, Login-Fläche und Wartungsaufwand — für diesen Umfang
   ein schlechtes Geschäft.
 * **Kein Cookie-Banner „zur Sicherheit".** Wer keine Cookies setzt und nichts einbettet, braucht

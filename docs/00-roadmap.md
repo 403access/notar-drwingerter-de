@@ -60,7 +60,7 @@ Phase 4  Launch                   2 PT   ──►  Phase 5  Ausbau (optional)  
 | ID | Aufgabe | Ergebnis | PT | Abhängig von | Status |
 | --- | --- | --- | --- | --- | --- |
 | B1 | Designsystem: Farb-/Typo-Tokens, Raster, Komponenten (Button, Card, Tabelle, Hinweis) | `site/assets/css/style.css` (Tokens + Komponenten) | 1 | A2 | ✅ |
-| B2 | Seitenaufbau: 12 Inhaltsseiten + 404, gemeinsame Kopf-/Fußzeile | `site/**/*.html` | 3 | B1 | ✅ |
+| B2 | Seitenaufbau: 17 Inhaltsseiten + 404, gemeinsame Kopf-/Fußzeile | `site/**/*.html` | 3 | B1 | ✅ |
 | B3 | Inhaltsmigration: Texte der Bestandsseite übernehmen, straffen, in HTML-Struktur gießen | Seiteninhalte | 1,5 | B2 | ✅ |
 | B4 | Rechtstexte: Impressum (§ 5 DDG, Kammer, Aufsicht, Berufsrecht, Haftpflicht), Datenschutz, ODR-Hinweis ersetzen | `site/impressum.html`, `site/datenschutz.html` | 1 | A1 | 🟨 Entwurf, `<!-- PRUEFEN -->` offen |
 | B5 | SEO/GEO: Titles, Descriptions je Seite, Canonicals, Open Graph, `Notary`-JSON-LD, Sitemap, robots.txt, favicon | `site/*`, `site/sitemap.xml` | 1 | B2 | ✅ |

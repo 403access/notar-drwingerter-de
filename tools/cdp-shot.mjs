@@ -60,7 +60,7 @@ const h = await send("Runtime.evaluate", {
   expression: "document.documentElement.scrollHeight",
   returnByValue: true,
 });
-const fullHeight = Math.min(Number(h.result.value), 6000);
+const fullHeight = Math.min(Number(h.result.value), mobile ? 1800 : 4200);
 await send("Emulation.setDeviceMetricsOverride", {
   width,
   height: fullHeight,
@@ -68,7 +68,7 @@ await send("Emulation.setDeviceMetricsOverride", {
   mobile,
 });
 await new Promise((r) => setTimeout(r, 400));
-const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
+const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
 writeFileSync(out, Buffer.from(shot.data, "base64"));
 console.log("saved", out, width + "x" + fullHeight);
 ws.close();

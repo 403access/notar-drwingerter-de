@@ -49,8 +49,8 @@ Wird bei Beauftragung des Relaunch vollständig angerechnet.
 | # | Leistung | Umfang | Aufwand | Preis |
 | --- | --- | --- | --- | --- |
 | 1.1 | Analyse & Konzept | Ist-Analyse, Informationsarchitektur, Designkonzept, technisches Konzept | 2,5 PT | 1.400 € |
-| 1.2 | Gestaltung | Designsystem (Farben, Typografie, Komponenten), Layout für 15 Seiten, Favicon/Monogramm als SVG | 1,5 PT | 1.100 € |
-| 1.3 | Umsetzung | 15 Seiten in HTML/CSS, responsiv, ohne Framework, ohne JavaScript, ohne externe Ressourcen | 3,5 PT | 2.300 € |
+| 1.2 | Gestaltung | Designsystem (Farben, Typografie, Komponenten), Layout für 17 Seiten, Favicon/Monogramm als SVG | 1,5 PT | 1.100 € |
+| 1.3 | Umsetzung | 17 Seiten in HTML/CSS, responsiv, ohne Framework, ohne JavaScript, ohne externe Ressourcen | 3,5 PT | 2.300 € |
 | 1.4 | Inhalte | Übernahme und redaktionelle Straffung der vorhandenen Texte, Struktur, Bildplatz-Konzept | 1,5 PT | 900 € |
 | 1.5 | Rechtstexte | Impressum nach § 5 DDG (inkl. Kammer, Aufsicht, Berufsrecht, Haftpflicht), eigenständige Datenschutzerklärung, Ersatz des ODR-Hinweises | 1 PT | 700 € |
 | 1.6 | SEO | Titles/Descriptions je Seite, Canonicals, Open Graph, `Notary`-JSON-LD, Sitemap, robots.txt, 301-Map aller Alt-URLs | 1 PT | 700 € |
@@ -158,7 +158,7 @@ der Cutover entsprechend — die Umsetzung läuft unabhängig davon weiter.
 
 ## 8. Warum Festpreis
 
-Weil Sie Planungssicherheit brauchen und weil der Umfang klar ist: 15 Seiten, keine Datenbank, keine
+Weil Sie Planungssicherheit brauchen und weil der Umfang klar ist: 17 Seiten, keine Datenbank, keine
 Schnittstellen. Wenn wir uns verschätzen, ist das unser Risiko — nicht Ihr Diskussionsthema.
 
 ---

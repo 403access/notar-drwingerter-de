@@ -71,7 +71,7 @@ berühren. Das ist der entscheidende Punkt für den Cutover.
                        └──────────────────────────┘
 ```
 
-Es gibt **keine Datenbank, keine Runtime, kein CMS, kein Backend**. Ausgeliefert werden 15 HTML-Dateien,
+Es gibt **keine Datenbank, keine Runtime, kein CMS, kein Backend**. Ausgeliefert werden 18 HTML-Dateien,
 1 CSS-Datei, 3 Bilddateien und 3 Konfigurationsdateien.
 
 ### Option A (Empfehlung): bestehendes STRATO-Webhosting weiterverwenden

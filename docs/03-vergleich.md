@@ -22,10 +22,10 @@ in `site/` (`npm run verify`, `npm run a11y`, Lighthouse), nicht geschätzt.
 | --- | --- | --- | --- |
 | Erreichbarkeit (Seite statt Login) | 72,5 % der Aufrufe | 100 % | – |
 | Transportverschlüsselung | HTTPS → **HTTP** | HTTPS erzwungen, HSTS (`max-age=31536000`) | – |
-| Seitengewicht (HTML + CSS + Assets) | ~3.100 KB | **24–32 KB** | **~100 ×** |
-| Größtes Einzelasset | 2.461 KB (PNG-Hero) | 16,8 KB (CSS); Hero ohne Bild | – |
+| Seitengewicht (HTML + CSS + Assets) | ~3.100 KB | **25–33 KB** | **~100 ×** |
+| Größtes Einzelasset | 2.461 KB (PNG-Hero) | 18 KB (CSS); Hero ohne Bild | – |
 | JavaScript | 494 KB, 11 Bibliotheken (jQuery 1.7 u. a.) | **0 Byte** | – |
-| CSS | 79 KB aus 5 Dateien | 16,8 KB, 1 Datei | 5 × |
+| CSS | 79 KB aus 5 Dateien | 18,0 KB, 1 Datei | 4 × |
 | Externe Requests | ~19 (strato-editor.com, web4business) | **0** | – |
 | TTFB | 1,06–1,55 s | statisch (kein Server-Rendering) | – |
 | LCP mobil (Lighthouse, lokal) | – | **~0,9 s** | – |
@@ -79,7 +79,7 @@ in `site/` (`npm run verify`, `npm run a11y`, Lighthouse), nicht geschätzt.
 
 | Vorher | Nachher |
 | --- | --- |
-| Undokumentierte Baukasten-Konfiguration, Login-Maske als Zufallsbefund | 15 HTML-Dateien, 1 CSS-Datei, 1 `.htaccess`, alles im Git |
+| Undokumentierte Baukasten-Konfiguration, Login-Maske als Zufallsbefund | 18 HTML-Dateien, 1 CSS-Datei, 1 `.htaccess`, alles im Git |
 | Kein Test, kein Rollback, kein Staging | CI mit 5 Gates, Staging, Rollback in Minuten |
 | Abhängigkeit von `strato-editor.com`-Runtime | keine Runtime, keine Updates |
 

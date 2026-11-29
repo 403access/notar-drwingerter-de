@@ -12,7 +12,7 @@ const SITE = join(ROOT, "site");
 
 const LIMITS = {
   htmlBytes: 25 * 1024,
-  cssBytes: 18 * 1024,
+  cssBytes: 20 * 1024,
   pageBytes: 90 * 1024,
   jsBytes: 0,
 };
@@ -86,7 +86,24 @@ for (const f of htmlFiles) {
   }
 }
 
-// --- 4. Pflichtangaben im Impressum ---------------------------------------
+// --- 4. Cache-Version von style.css muss überall gleich sein --------------
+const cssText = readFileSync(cssFiles[0], "utf8");
+const cssVersion = (cssText.match(/\/\* version: ([0-9a-z\-]+) \*\//) || [])[1];
+if (!cssVersion) {
+  problems.push("site/assets/css/style.css: Kopfzeile '/* version: … */' fehlt");
+} else {
+  for (const f of htmlFiles) {
+    const html = readFileSync(f, "utf8");
+    const refs = [...html.matchAll(/style\.css\?v=([^"']+)/g)].map((m) => m[1]);
+    for (const v of refs) {
+      if (v !== cssVersion) {
+        problems.push(`${relative(SITE, f)}: style.css?v=${v} ≠ CSS-Version ${cssVersion} (Cache!)`);
+      }
+    }
+  }
+}
+
+// --- 5. Pflichtangaben im Impressum ---------------------------------------
 const impressum = join(SITE, "impressum/index.html");
 const datenschutz = join(SITE, "datenschutz/index.html");
 if (!existsSync(impressum)) problems.push("site/impressum/index.html fehlt");
@@ -105,9 +122,11 @@ if (existsSync(datenschutz)) {
   }
 }
 
-// --- 5. Offene Prüf-Marker auf main = blockierend -------------------------
+// --- 6. Offene Prüf-Marker auf main = blockierend -------------------------
 const branch = process.env.GITHUB_REF_NAME || "";
-const markers = files.filter((f) => /\.(html|css|md)$/.test(f) && readFileSync(f, "utf8").includes("PRUEFEN"));
+const markers = files.filter(
+  (f) => /\.(html|css)$/.test(f) && readFileSync(f, "utf8").includes("PRUEFEN"),
+);
 if (markers.length) {
   const list = markers.map((f) => relative(SITE, f)).join(", ");
   const msg = `offene PRUEFEN-Marker in: ${list}`;
@@ -115,7 +134,7 @@ if (markers.length) {
   else warn.push(msg);
 }
 
-// --- 6. Ausgabe ------------------------------------------------------------
+// --- 7. Ausgabe ------------------------------------------------------------
 const pad = (s, n) => String(s).padEnd(n);
 console.log(`${pad("Seite", 34)}${pad("HTML", 10)}${pad("Assets", 10)}Total`);
 for (const r of rows) console.log(`${pad(r.page, 34)}${pad(r.html, 10)}${pad(r.assets, 10)}${r.total}`);

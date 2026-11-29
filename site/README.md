@@ -55,6 +55,10 @@ npm run lhci        # Lighthouse-Budgets
    Footer, danach `npm run check:links`.
 7. **Öffnungszeiten** stehen an drei Stellen: `index.html` (Hero-Karte + Kontaktabschnitt),
    `notariat/index.html` (zwei Tabellen) und im JSON-LD in `index.html`. Alle prüfen.
+8. **Cache-Version bumpen, sobald sich das CSS ändert.** In `assets/css/style.css` steht in
+   Zeile 2 `/* version: JJJJ-MM-TT-N */`; jeder `<link rel="stylesheet">` muss denselben Wert als
+   `?v=…` tragen. `npm run budget` bricht ab, wenn beides auseinanderläuft — sonst sehen Besucher
+   bis zu einem Jahr altes CSS (Assets werden mit `max-age=31536000` ausgeliefert).
 
 ## Was hier bewusst fehlt
 

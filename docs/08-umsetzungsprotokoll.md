@@ -27,7 +27,7 @@ Selektoren mit Substanz.
 
 ## B2 — Seitenaufbau
 
-**Gebaut:** 17 HTML-Dokumente (16 Inhaltsseiten + 404) mit identischem Kopf- und Fußbereich.
+**Gebaut:** 18 HTML-Dokumente (17 Inhaltsseiten + 404) mit identischem Kopf- und Fußbereich.
 
 ```
 / · /leistungen/ (+6) · /kosten/ · /notar/ · /notar/team/ · /notariat/

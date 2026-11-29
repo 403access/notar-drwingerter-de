@@ -69,6 +69,7 @@ Deshalb: Telefonnummer als klickbarer `tel:`-Link, keine Karussells, keine Overl
 ├── /links/                      Register, Kammern, Verbände (kuratiert, geprüft)
 ├── /impressum/                  § 5 DDG, Kammer, Aufsicht, Berufsrecht, Haftpflicht
 ├── /datenschutz/                eigene Seite, zustandsbezogen
+├── /barrierefreiheit/           Maßnahmen, Prüfverfahren, Feedback-Kanal
 └── /404.html                    gebrandete Fehlerseite
 ```
 
@@ -95,6 +96,7 @@ Deshalb: Telefonnummer als klickbarer `tel:`-Link, keine Karussells, keine Overl
 | /formulare/ | Daten vorab liefern | Portal öffnen (extern) | 150 Wörter |
 | /links/ | Orientierung im Registerwesen | externe Ziele | 3 Gruppen |
 | /impressum/, /datenschutz/ | Pflicht | – | vollständig |
+| /barrierefreiheit/ | Transparenz, Beschwerdeweg | Kontakt aufnehmen | 250 Wörter |
 | 404 | zurückführen | Startseite / Kontakt | 40 Wörter |
 
 ---
