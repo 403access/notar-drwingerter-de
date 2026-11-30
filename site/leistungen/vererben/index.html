@@ -17,15 +17,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-2">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://notar-drwingerter.de/" },
-    { "@type": "ListItem", "position": 2, "name": "Leistungen", "item": "https://notar-drwingerter.de/leistungen/" },
-    { "@type": "ListItem", "position": 3, "name": "Vererben", "item": "https://notar-drwingerter.de/leistungen/vererben/" }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://notar-drwingerter.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Leistungen",
+          "item": "https://notar-drwingerter.de/leistungen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vererben",
+          "item": "https://notar-drwingerter.de/leistungen/vererben/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://notar-drwingerter.de/leistungen/vererben/#service",
+      "name": "Testament und Erbvertrag",
+      "serviceType": "Erbrecht und letztwillige Verfügung",
+      "url": "https://notar-drwingerter.de/leistungen/vererben/",
+      "provider": {
+        "@id": "https://notar-drwingerter.de/#notariat"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Heilbronn"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://notar-drwingerter.de/leistungen/vererben/#webpage",
+      "url": "https://notar-drwingerter.de/leistungen/vererben/",
+      "name": "Testament und Erbvertrag – Notar Heilbronn",
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://notar-drwingerter.de/#website"
+      },
+      "about": {
+        "@id": "https://notar-drwingerter.de/leistungen/vererben/#service"
+      }
+    }
   ]
 }
 </script>
@@ -75,6 +122,16 @@
   <div class="article">
     <div class="wrap article__grid">
       <div class="article__body">
+        <div class="glance">
+          <p class="glance__title">Auf einen Blick</p>
+          <ul>
+            <li>Testament, Erbvertrag, Vermächtnis und Testamentsvollstreckung.</li>
+            <li>Notarielle Urkunden werden im Zentralen Testamentsregister registriert.</li>
+            <li>Ein Erbvertrag bindet beide Seiten; Änderungen nur gemeinsam.</li>
+            <li>Was ein Testament kostet, zeigt die <a href="/kosten/">Kostenseite</a>.</li>
+          </ul>
+        </div>
+
 
         <h2>Testierfreiheit – und ihre Grenzen</h2>
         <p>Durch Testament oder Erbvertrag kann jeder selbst bestimmen, wer sein Vermögen im Todesfall erhält. Der Erblasser ist nicht an die gesetzliche Erbfolge gebunden: Er kann nicht verwandte Personen als Erben einsetzen, gesetzliche Erbteile abändern, Vermächtnisse anordnen oder Testamentsvollstreckung verfügen.</p>
@@ -122,6 +179,7 @@
             <li><a href="/leistungen/schenken/">Schenken zu Lebzeiten</a></li>
             <li><a href="/leistungen/notfallvorsorge/">Vorsorgevollmacht</a></li>
             <li><a href="/kosten/">Was kostet ein Testament?</a></li>
+            <li><a href="/formulare/">Alle Formulare im Überblick</a></li>
           </ul>
         </div>
       </aside>

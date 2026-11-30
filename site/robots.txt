@@ -1,5 +1,23 @@
 # robots.txt — notar-drwingerter.de
-# Die Sitemap steht auf der eigenen Domain (nicht auf einer Baukasten-Subdomain).
+# Such- und Antwortmaschinen sind ausdrücklich erlaubt: Wir wollen zitiert werden.
+# Trainings-Crawler sind ebenfalls erlaubt, damit Marke und Fakten bekannt bleiben.
+# Die 404-Seite ist auf noindex gesetzt und bleibt ausgeschlossen.
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-User
+Allow: /
+Disallow: /404.html
+
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /404.html
 
 User-agent: *
 Allow: /

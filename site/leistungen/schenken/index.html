@@ -17,15 +17,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-2">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://notar-drwingerter.de/" },
-    { "@type": "ListItem", "position": 2, "name": "Leistungen", "item": "https://notar-drwingerter.de/leistungen/" },
-    { "@type": "ListItem", "position": 3, "name": "Schenken", "item": "https://notar-drwingerter.de/leistungen/schenken/" }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://notar-drwingerter.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Leistungen",
+          "item": "https://notar-drwingerter.de/leistungen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Schenken",
+          "item": "https://notar-drwingerter.de/leistungen/schenken/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://notar-drwingerter.de/leistungen/schenken/#service",
+      "name": "Schenkung und vorweggenommene Erbfolge",
+      "serviceType": "Schenkung und Vermögensübergabe",
+      "url": "https://notar-drwingerter.de/leistungen/schenken/",
+      "provider": {
+        "@id": "https://notar-drwingerter.de/#notariat"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Heilbronn"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://notar-drwingerter.de/leistungen/schenken/#webpage",
+      "url": "https://notar-drwingerter.de/leistungen/schenken/",
+      "name": "Schenken und vorweggenommene Erbfolge – Notar Heilbronn",
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://notar-drwingerter.de/#website"
+      },
+      "about": {
+        "@id": "https://notar-drwingerter.de/leistungen/schenken/#service"
+      }
+    }
   ]
 }
 </script>
@@ -75,6 +122,16 @@
   <div class="article">
     <div class="wrap article__grid">
       <div class="article__body">
+        <div class="glance">
+          <p class="glance__title">Auf einen Blick</p>
+          <ul>
+            <li>Grundbesitz oder Geschäftsanteile zu Lebzeiten übertragen.</li>
+            <li>Wohnrecht, Rente und Rückforderungsrechte lassen sich im Vertrag sichern.</li>
+            <li>Mitbringen: Grundbuchauszug, Familienverhältnisse, bestehende Testamente.</li>
+            <li>Steuerliche Folgen klären wir mit Ihrem Steuerberater.</li>
+          </ul>
+        </div>
+
 
         <h2>Was vorweggenommene Erbfolge bedeutet</h2>
         <p>Wird Grundbesitz, ein Erbteil oder ein Geschäftsanteil bereits unter Lebenden übertragen, mit Blick auf eine künftige Erbfolge, spricht man von vorweggenommener Erbfolge. Solche Übertragungen sind rechtlich anspruchsvoll und in vielen Fällen beurkundungspflichtig – ebenso Erb- und Pflichtteilsverzichte.</p>
@@ -119,6 +176,7 @@
             <li><a href="/leistungen/vererben/">Vererben</a></li>
             <li><a href="/leistungen/immobilien/">Immobilien</a></li>
             <li><a href="/kosten/">Kosten einer Beurkundung</a></li>
+            <li><a href="/formulare/">Alle Formulare im Überblick</a></li>
           </ul>
         </div>
       </aside>

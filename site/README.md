@@ -11,6 +11,7 @@ site/
 ├── 404.html                   Fehlerseite
 ├── .htaccess                  HTTPS, Header, Caching, 301-Map, 404
 ├── robots.txt
+├── llms.txt                   Kurzprofil für Sprachmodelle (optional, ohne Ranking-Wirkung)
 ├── sitemap.xml
 ├── assets/
 │   ├── css/style.css          eine Datei, alle Komponenten
