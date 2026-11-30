@@ -7,13 +7,16 @@
  *   - robots.txt verbietet alles
  *   - sitemap.xml entfällt (eine gesperrte Seite braucht keine Sitemap)
  *   - .nojekyll, damit nichts nachbearbeitet wird
+ *   - docs/*.md werden zusätzlich als HTML nach /docs/ gerendert
  *
  * Ergebnis: _preview/  → wird als Pages-Artefakt hochgeladen.
  */
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, extname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDocs } from "./build-docs.mjs";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SRC = join(ROOT, "site");
 const OUT = join(ROOT, "_preview");
 
@@ -30,6 +33,9 @@ const walk = (dir) =>
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(SRC, OUT, { recursive: true });
+
+// Projekt-Dokumentation als HTML unter /docs/ ins selbe Artefakt legen.
+buildDocs(OUT);
 
 // --- HTML: noindex ---------------------------------------------------------
 let pages = 0;

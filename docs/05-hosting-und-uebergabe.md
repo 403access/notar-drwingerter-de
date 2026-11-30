@@ -402,6 +402,17 @@ push auf main
 | root-absolute Pfade auf `/notar-drwingerter-de/` umgeschrieben | sonst wären CSS, Favicon und Navigation auf der Projektseite 404 |
 | sichtbarer Streifen „Vorschauversion – nicht für Suchmaschinen freigegeben" | keine Verwechslung mit der Live-Seite |
 | `.nojekyll` | keine Nachbearbeitung durch Jekyll |
+| `tools/build-docs.mjs` rendert `docs/*.md` als HTML nach `/docs/` | Dokumentation und Website liegen in **einem** Pages-Artefakt; auch die Doku-Seiten tragen `noindex,nofollow` |
+
+Die gerenderte Dokumentation ist unter <https://403access.github.io/notar-drwingerter-de/docs/>
+erreichbar (Übersichtsseite + ein Dokument pro Datei, relative Links, mitkopierte
+`_research`-Screenshots). Sie ist kein eigener Deploy, sondern Teil desselben Artefakts.
+
+> **Hinweis:** In `docs/` liegen auch interne Unterlagen (u. a. `06-angebot.md` und
+> `07-anschreiben.md`). Da das Repository öffentlich ist, waren sie ohnehin über GitHub abrufbar;
+> die Pages-Vorschau macht sie nur zusätzlich als HTML lesbar. Sollen sie nicht öffentlich sein,
+> entweder das Repository privat stellen (Pages dann nur mit GitHub Pro/Team) oder in
+> `tools/build-docs.mjs` eine Whitelist der zu veröffentlichenden Dateien hinterlegen.
 
 Zusätzlich prüft `tools/check-noindex.mjs` **vor** dem Upload jede Seite und die `robots.txt` und
 bricht den Build ab, wenn eine Zusicherung fehlt. Ein versehentlich indexierbarer Deploy ist damit

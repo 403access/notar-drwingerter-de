@@ -67,6 +67,7 @@ jobs:
             echo "### Vorschau veröffentlicht"
             echo ""
             echo "- URL: ${{ steps.deployment.outputs.page_url }}"
+            echo "- Dokumentation: ${{ steps.deployment.outputs.page_url }}docs/"
             echo "- **Indexierung: deaktiviert** (`robots.txt` = Disallow: /, jede Seite `noindex,nofollow`)"
             echo "- Commit: \`${{ github.sha }}\`"
             echo ""
