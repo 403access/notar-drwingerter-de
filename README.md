@@ -18,9 +18,12 @@ kein Cookie-Banner — und **keine externen Requests** beim Seitenaufruf.
 | --- | --- | --- |
 | Erreichbarkeit | 72,5 % der Aufrufe (Rest: Anmeldemaske) | 100 % |
 | Transport | HTTPS → **HTTP**-Downgrade | HTTPS erzwungen, HSTS |
-| Seitengewicht | ~3.100 KB | **24–32 KB** |
+| Seitengewicht | ~3.100 KB | **33–44 KB** |
 | JavaScript | 494 KB, 11 Bibliotheken | **0 Byte** |
 | Lighthouse mobil | – | **100 / 100 / 100 / 100** |
+| Strukturierte Daten | keine | Entity-Graph: `WebSite`, `Notary`, `Person`, `Service`, `WebPage` |
+| Antwortblöcke | keine | 6 (Leistungsseiten), 25–35 Wörter je Block |
+| KI-Crawler | keine eigene Steuerung (fremde `robots.txt`) | explizit erlaubt (Google, Bing, OpenAI, Perplexity, Anthropic) |
 | Barrierefreiheit | `outline:0`, keine Landmarks, `alt=""` | axe/WCAG 2.2 AA: 0 Verstöße (2 Viewports) |
 | Alt-URLs | – | 25 × 301 (gegen Apache 2.4 getestet) |
 | Cookies / Banner | 2 Cookies + Banner | keine, kein Banner nötig |
@@ -84,3 +87,14 @@ npm run preview     # _preview/ bauen (noindex) und prüfen
 2. Rechtstexte freigeben (`PRUEFEN`-Marker in Impressum, Datenschutz, Öffnungszeiten).
 3. Hoster im Datenschutztext konkret benennen (Art. 13 DSGVO).
 4. Bildrechte klären, falls Fotos ergänzt werden; Wappenfrage entscheiden (Marke statt Wappen).
+
+## Screenshot
+
+<p align="center">
+  <img src="docs/assets/readme-desktop.webp" alt="Startseite auf dem Desktop, 1440 px" width="620">
+  &nbsp;
+  <img src="docs/assets/readme-mobile.webp" alt="Startseite auf dem Mobilgerät, 390 px" width="200">
+</p>
+
+Startseite aus `site/`, Desktop 1440 px und Mobil 390 px (Stand 30.11.2026). Vollständige,
+indexierungssichere Vorschau: <https://403access.github.io/notar-drwingerter-de/>.
