@@ -143,6 +143,16 @@ mit Zeilen-Hover) · **`track`** (Ablauf als Linie mit Knoten) · **`band--ink`*
 
 Bewusst **nicht**: Karussell, Tabs, Accordion, Modal, Cookie-Banner, Chat-Widget.
 
+### Papier als Fläche
+
+Die hellen Bereiche sind nicht flächig weiß, sondern tragen eine **feine Rippung** (1 px Linie alle
+5 px, 2,6 % Deckung) auf `body` – ein Hauch von Urkundenpapier, sichtbar beim Lesen, unsichtbar im
+Screenshot. Die beige Fläche (`--paper-alt`) legt zusätzlich Licht von oben links und eine warme
+Tiefe unten rechts auf; beides rein mit CSS-Gradienten, 0 Byte Bildlast, keine Fremddatei.
+
+Regel: Textur ist **Dekoration**, nie Kontrastträger. Kein Text steht auf einer Fläche, deren
+Kontrast von der Textur abhängt; alle Kontraste wurden mit und ohne Textur gemessen (axe).
+
 ### Bilder
 
 Zum Start **keine Fotografien** — der Hero ist typografisch (Tinte-Fläche mit feiner Linienstruktur,

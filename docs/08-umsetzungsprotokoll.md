@@ -18,6 +18,8 @@ Zuständen, Print- und Reduced-Motion-Regeln.
 | Serifen-Überschriften, Sans-Fließtext, beides Systemschriften | Gravitas ohne Web-Font; 0 Byte, kein Consent |
 | Fluide Typografie mit `clamp()` | keine Breakpoint-Sprünge, Lesbarkeit von 320 bis 1920 px |
 | „Haarlinien-Grid" (1 px Abstände auf Linienfarbe) statt Schatten | ruhige, amtliche Anmutung; druckt sauber |
+| Papierrippung (1 px/5 px, 2,6 %) auf dem Body + Lichtverlauf auf Beige | Flächen wirken wie Papier statt wie Leinwand; 0 Byte Bildlast |
+| Abschnitts-Rail mit Index (01–04), Register statt Karten, dunkle Bühne für den Ablauf | Rhythmus aus Hell/Dunkel statt gleichförmiger Bänder |
 | Fokusring 3 px / 2 px Offset, nie `outline: 0` | WCAG 2.4.7 und 2.4.11 |
 
 **Geprüft:** `npm run lint:css` (0 Fehler), axe-Kontrastprüfung in beiden Viewports.
