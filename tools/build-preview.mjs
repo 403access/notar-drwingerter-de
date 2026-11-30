@@ -34,8 +34,8 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(SRC, OUT, { recursive: true });
 
-// Projekt-Dokumentation als HTML unter /docs/ ins selbe Artefakt legen.
-buildDocs(OUT);
+// Projekt-Dokumentation als HTML und PDF unter /docs/ ins selbe Artefakt legen.
+await buildDocs(OUT);
 
 // --- HTML: noindex ---------------------------------------------------------
 let pages = 0;

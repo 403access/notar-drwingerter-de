@@ -7,7 +7,8 @@ kein Cookie-Banner — und **keine externen Requests** beim Seitenaufruf.
 > **Vorschau (indexierungssicher):** <https://403access.github.io/notar-drwingerter-de/>
 > — `noindex,nofollow` auf allen Seiten, `robots.txt` mit `Disallow: /`, Sitemap entfernt.
 > **Dokumentation online:** <https://403access.github.io/notar-drwingerter-de/docs/>
-> — dieselben Dokumente als HTML, ebenfalls `noindex`. Details: `docs/05-hosting-und-uebergabe.md` §9.
+> — dieselben Dokumente als HTML und als PDF (u. a. das Angebot), ebenfalls `noindex`.
+> Details: `docs/05-hosting-und-uebergabe.md` §9.
 
 > **Status:** Entwurf / Angebot. `site/` ist ein vollständiger, technisch geprüfter Prototyp mit den
 > *echten* Inhalten der Bestandsseite (Texte übernommen, redaktionell gestrafft). Vor Livegang:

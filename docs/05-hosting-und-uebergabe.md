@@ -402,11 +402,14 @@ push auf main
 | root-absolute Pfade auf `/notar-drwingerter-de/` umgeschrieben | sonst wären CSS, Favicon und Navigation auf der Projektseite 404 |
 | sichtbarer Streifen „Vorschauversion – nicht für Suchmaschinen freigegeben" | keine Verwechslung mit der Live-Seite |
 | `.nojekyll` | keine Nachbearbeitung durch Jekyll |
-| `tools/build-docs.mjs` rendert `docs/*.md` als HTML nach `/docs/` | Dokumentation und Website liegen in **einem** Pages-Artefakt; auch die Doku-Seiten tragen `noindex,nofollow` |
+| `tools/build-docs.mjs` rendert `docs/*.md` als HTML **und PDF** nach `/docs/` | Dokumentation und Website liegen in **einem** Pages-Artefakt; auch die Doku-Seiten tragen `noindex,nofollow`. PDFs entstehen druckfertig mit Chrome/puppeteer (A4, Kopf-/Fußzeile, Seitenzahlen) |
 
 Die gerenderte Dokumentation ist unter <https://403access.github.io/notar-drwingerter-de/docs/>
 erreichbar (Übersichtsseite + ein Dokument pro Datei, relative Links, mitkopierte
-`_research`-Screenshots). Sie ist kein eigener Deploy, sondern Teil desselben Artefakts.
+`_research`-Screenshots). Zu jedem Dokument gibt es zusätzlich eine PDF-Fassung unter
+`/docs/pdf/<slug>.pdf` — verlinkt auf der Übersicht („PDF") und in der Kopfzeile der jeweiligen
+Seite („PDF herunterladen"). Sie ist kein eigener Deploy, sondern Teil desselben Artefakts;
+`SKIP_PDF=1` überspringt die PDF-Erzeugung bei lokalen Testläufen.
 
 > **Hinweis:** In `docs/` liegen auch interne Unterlagen (u. a. `06-angebot.md` und
 > `07-anschreiben.md`). Da das Repository öffentlich ist, waren sie ohnehin über GitHub abrufbar;
