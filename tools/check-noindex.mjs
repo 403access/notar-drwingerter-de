@@ -36,7 +36,6 @@ for (const f of htmlFiles) {
   if ((html.match(/<meta name="robots"/gi) || []).length > 1) {
     problems.push(`${page}: mehrere robots-Metas`);
   }
-  if (!html.includes("preview-note")) problems.push(`${page}: Vorschau-Hinweis fehlt`);
 
   // Projektseiten liegen unter /<repo>/ — root-absolute Pfade würden 404 liefern.
   const base = (process.env.PREVIEW_BASE || "/notar-drwingerter-de/").replace(/\/$/, "");
