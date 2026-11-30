@@ -1,14 +1,16 @@
 # 00 — Roadmap
 
 **Projekt:** Neustart Webauftritt Notar Dr. Alexander Wingerter, Heilbronn
-**Stand:** 29.11.2026 · **Version:** 1.0
+**Stand:** 30.11.2026 · **Version:** 1.0
 **Bezug:** Jede Position verweist auf das zugehörige Dokument und die Abnahmekriterien.
 
 Legende: `✅ erledigt` · `🟨 in Arbeit` · `⬜ offen` · `⏸ wartet auf Kunde` · `PT` = Personentage
 
 **Detailnachweise:** Phase 2 und 3 sind Position für Position in `08-umsetzungsprotokoll.md`
-dokumentiert (was gebaut, warum, wo, wie geprüft). Die optionalen Positionen E1–E9 haben je ein
-Kurzdossier in `09-optionen.md`. Die Launch-Abnahme steht in `10-launch-checkliste.md`.
+dokumentiert (was gebaut, warum, wo, wie geprüft). Die optionale Ausbaustufe E1–E9 hat je ein
+Kurzdossier in `09-optionen.md`; das Lagebild zu SEO/GEO/AEO/LLMO steht in
+`11-seo-geo-aeo-llmo.md`, das H0-Protokoll in `12-h0-umsetzung.md`. Die Launch-Abnahme steht in
+`10-launch-checkliste.md`.
 
 ---
 
@@ -63,10 +65,11 @@ Phase 4  Launch                   2 PT   ──►  Phase 5  Ausbau (optional)  
 | B2 | Seitenaufbau: 17 Inhaltsseiten + 404, gemeinsame Kopf-/Fußzeile | `site/**/*.html` | 3 | B1 | ✅ |
 | B3 | Inhaltsmigration: Texte der Bestandsseite übernehmen, straffen, in HTML-Struktur gießen | Seiteninhalte | 1,5 | B2 | ✅ |
 | B4 | Rechtstexte: Impressum (§ 5 DDG, Kammer, Aufsicht, Berufsrecht, Haftpflicht), Datenschutz, ODR-Hinweis ersetzen | `site/impressum.html`, `site/datenschutz.html` | 1 | A1 | 🟨 Entwurf, `<!-- PRUEFEN -->` offen |
-| B5 | SEO/GEO: Titles, Descriptions je Seite, Canonicals, Open Graph, `Notary`-JSON-LD, Sitemap, robots.txt, favicon | `site/*`, `site/sitemap.xml` | 1 | B2 | ✅ |
+| B5 | SEO (technisch): Titles, Descriptions je Seite, Canonicals, Open Graph, Sitemap, robots.txt, favicon | `site/*`, `site/sitemap.xml` | 1 | B2 | ✅ |
 | B6 | Performance-Budget: ≤ 60 KB HTML+CSS pro Seite, keine externen Requests, SVG/optimierte Bilder | Messung in CI | 0,5 | B2 | ✅ |
 | B7 | Barrierefreiheit WCAG 2.2 AA: Landmarks, Skip-Link, Fokus, Kontrast, Tastatur, Sprachauszeichnung | `site/` + axe-Bericht (2 Viewports) | 1 | B2 | ✅ |
 | B8 | Progressive Enhancement: Navigation als umbrechende Linkliste — **0 Byte JavaScript** auf der ganzen Seite | entfällt (kein Skript nötig) | 0,5 | B2 | ✅ |
+| B9 | GEO/AEO-Fundament: Entity-Graph (`WebSite`, `Notary`, `Person`, `Service`), Antwortblöcke, `dateModified`, AI-Crawler-Policy, `llms.txt` | `site/`, `docs/12-h0-umsetzung.md` | – (in 1.6 enthalten) | B5 | ✅ |
 
 **Abnahme:** Alle Seiten valide (html-validate, 0 Fehler), Lighthouse ≥ 95/100/100/100, keine
 externen Requests, Tastaturbedienung vollständig.

@@ -1,6 +1,6 @@
 # 03 — Vergleich: Ist vs. Soll
 
-**Stand:** 29.11.2026 · Ist-Werte aus `_research/facts.json`, Soll-Werte aus dem Prototyp in `site/`
+**Stand:** 30.11.2026 · Ist-Werte aus `_research/facts.json`, Soll-Werte aus dem Prototyp in `site/`
 (messbar, siehe `04-ci.md`).
 
 ---
@@ -22,10 +22,10 @@ in `site/` (`npm run verify`, `npm run a11y`, Lighthouse), nicht geschätzt.
 | --- | --- | --- | --- |
 | Erreichbarkeit (Seite statt Login) | 72,5 % der Aufrufe | 100 % | – |
 | Transportverschlüsselung | HTTPS → **HTTP** | HTTPS erzwungen, HSTS (`max-age=31536000`) | – |
-| Seitengewicht (HTML + CSS + Assets) | ~3.100 KB | **32–40 KB** | **~90 ×** |
-| Größtes Einzelasset | 2.461 KB (PNG-Hero) | 18 KB (CSS); Hero ohne Bild | – |
+| Seitengewicht (HTML + CSS + Assets) | ~3.100 KB | **33–44 KB** | **~70–90 ×** |
+| Größtes Einzelasset | 2.461 KB (PNG-Hero) | 23 KB (CSS); Hero ohne Bild | – |
 | JavaScript | 494 KB, 11 Bibliotheken (jQuery 1.7 u. a.) | **0 Byte** | – |
-| CSS | 79 KB aus 5 Dateien | 22,1 KB, 1 Datei | 3,6 × |
+| CSS | 79 KB aus 5 Dateien | 23,3 KB, 1 Datei | 3,4 × |
 | Externe Requests | ~19 (strato-editor.com, web4business) | **0** | – |
 | TTFB | 1,06–1,55 s | statisch (kein Server-Rendering) | – |
 | LCP mobil (Lighthouse, lokal) | – | **~0,9 s** | – |
@@ -38,7 +38,9 @@ in `site/` (`npm run verify`, `npm run a11y`, Lighthouse), nicht geschätzt.
 | Meta-Description | 1 × für alle 28 Seiten | 17 × individuell, 140–160 Zeichen | – |
 | `<h1>` pro Seite | 2–3 | genau 1 | – |
 | `lang`-Attribut | fehlt | `de` | – |
-| Strukturierte Daten | keine | `Notary`, `Person`, `BreadcrumbList` (valides JSON, CI-geprüft) | – |
+| Strukturierte Daten | keine | `WebSite`, `Notary`, `Person`, `Service` (6), `WebPage`, `BreadcrumbList` — valides JSON, CI-geprüft |
+| Antwortblöcke unter der H1 | keine | 6 (Leistungsseiten), je 3–4 belegbare Fakten |
+| AI-Crawler | keine eigene Kontrolle (fremde robots.txt) | explizit erlaubt (Google, Bing, OpenAI, Perplexity, Anthropic), `llms.txt` | – |
 | Favicon | leeres `data:`-URI | SVG + Apple-Touch-PNG | – |
 | 404-Seite | 236 Byte Serverfehler | gebrandet, 3 Wege zurück | – |
 | Alt-URLs | – | **25 × 301** (gegen Apache getestet) | – |

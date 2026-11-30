@@ -23,6 +23,8 @@ redaktionelle Freigabe neuer Rechtsaussagen auskommen:
 Glossar (B4), Google-Unternehmensprofil/Bing Places/NAP (B5), Prompt-Panel und Log-Auswertung
 (C1–C3). Siehe §6.
 
+H0 ist in Position 1.6 des Angebots enthalten (1 PT) und begründet keine zusätzliche Position.
+
 **Wichtig:** Es wurden **keine neuen Rechtsaussagen** ergänzt. Die Antwortblöcke fassen
 ausschließlich Inhalte zusammen, die auf derselben Seite bereits stehen. Gebührenbeträge,
 Fristen und Paragrafen bleiben B3 vorbehalten und brauchen die Freigabe des Notars.
@@ -54,7 +56,7 @@ erhielt:
 
 1. **`@graph`** aus `BreadcrumbList` (unverändert), `Service` (Name, `serviceType`, `provider`,
    `areaServed`) und `WebPage` (`dateModified`, `isPartOf`, `about`).
-2. **Antwortblock** direkt unter der H1, 4 Fakten, 30–40 Wörter, ohne neue Überschriftenebene
+2. **Antwortblock** direkt unter der H1, 4 Fakten, 25–35 Wörter, ohne neue Überschriftenebene
    (kein Eingriff in die Dokumentstruktur).
 3. **Zwei interne Links** im Aside: „Alle Formulare im Überblick“; bei Vorsorge zusätzlich
    „Kosten einer Beurkundung“.
@@ -101,6 +103,13 @@ Hygiene, kein Hebel. Google nutzt sie nicht.
 
 `lastmod` aller 17 Einträge auf `2026-11-30` gesetzt, weil sich CSS und Inhalte geändert haben.
 `changefreq`/`priority` unverändert.
+
+### 2.8 Begleitdokumente
+
+Mit H0 konsistent nachgezogen: `00-roadmap.md` (B9), `02-soll-konzept.md` (§6),
+`03-vergleich.md` (Kennzahlen), `04-ci.md` (Budget), `06-angebot.md` (Position 1.6, O3/O6/O8),
+`08-umsetzungsprotokoll.md` (B9), `09-optionen.md` (E3/E5/E8), `10-launch-checkliste.md`
+(Technik und Nachlauf) sowie `11-seo-geo-aeo-llmo.md` (Umsetzungsstand).
 
 ---
 

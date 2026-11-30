@@ -8,7 +8,7 @@
 
 **Angebot Nr. 2026-11-29-01**
 für **Notar Dr. Alexander Wingerter**, Uhlandstraße 21, 74072 Heilbronn
-Datum: 29.11.2026 · Gültig bis: 31.01.2027
+Datum: 29.11.2026 · Aktualisiert: 30.11.2026 · Gültig bis: 31.01.2027
 
 ---
 
@@ -53,7 +53,7 @@ Wird bei Beauftragung des Relaunch vollständig angerechnet.
 | 1.3 | Umsetzung | 17 Seiten in HTML/CSS, responsiv, ohne Framework, ohne JavaScript, ohne externe Ressourcen | 3,5 PT | 2.300 € |
 | 1.4 | Inhalte | Übernahme und redaktionelle Straffung der vorhandenen Texte, Struktur, Bildplatz-Konzept | 1,5 PT | 900 € |
 | 1.5 | Rechtstexte | Impressum nach § 5 DDG (inkl. Kammer, Aufsicht, Berufsrecht, Haftpflicht), eigenständige Datenschutzerklärung, Ersatz des ODR-Hinweises | 1 PT | 700 € |
-| 1.6 | SEO | Titles/Descriptions je Seite, Canonicals, Open Graph, `Notary`-JSON-LD, Sitemap, robots.txt, 301-Map aller Alt-URLs | 1 PT | 700 € |
+| 1.6 | SEO, GEO & AEO | Titles/Descriptions je Seite, Canonicals, Open Graph, Entity-Graph (`WebSite`, `Notary`, `Person`, `Service`), Antwortblöcke, `dateModified`, Sitemap, robots.txt inkl. AI-Crawler-Policy, 301-Map aller Alt-URLs | 1 PT | 700 € |
 | 1.7 | Barrierefreiheit | WCAG 2.2 AA, Tastaturbedienung, Kontraste, Landmarks, Skip-Link, Prüfung mit axe (Desktop und Mobil) | 1 PT | 700 € |
 | 1.8 | CI & Deployment | Pipeline (HTML-Validierung, CSS-Lint, Linkcheck, A11y, Performance-Budgets), Staging, automatisches Deployment, Rollback | 1 PT | 800 € |
 | 1.9 | Übergabe | Übergabeprotokoll, Pflege-Anleitung, Einweisung (60 Min., Videoaufzeichnung) | 0,5 PT | 400 € |
@@ -69,7 +69,9 @@ beauftragt.
 * Vollständiges Git-Repository mit Historie und Release-Tags.
 * Live-Schaltung inkl. DNS-Begleitung und Cutover-Runbook (max. 2 h Koordination).
 * Smoke-Tests nach Deployment, 30 Tage Nachbetreuung bei Fehlern (Gewährleistung).
-* Alle Leistungen aus `docs/00-roadmap.md` Phase 2 und 3 (Positionen B1–B8, C1–C3).
+* Alle Leistungen aus `docs/00-roadmap.md` Phase 2 und 3 (Positionen B1–B9, C1–C3).
+* Sichtbarkeit in Suche und KI-Antworten als Teil von 1.6: Entity-Graph, Antwortblöcke und
+  zitierfähige Fakten — kein separater „GEO“-Posten. Eine Garantie auf Zitate gibt es nicht.
 * Eine Korrekturschleife pro Seite (Texte/Details) innerhalb von 14 Tagen nach Abnahme.
 
 ### Nicht enthalten
@@ -89,12 +91,16 @@ beauftragt.
 | --- | --- | --- | --- |
 | O1 | Fotoshooting-Begleitung (Portrait, Team, Büro; Fotograf wird vermittelt) | Vertrauen, eigene Bildwelt, geklärte Rechte | 650 € + Fotograf |
 | O2 | Eigenständige Marke: Monogramm/Wortmarke als Vektorgrafik, Anwendungsbeispiele | Wiedererkennung, Unabhängigkeit vom Landeswappen | 900 € |
-| O3 | Inhaltsausbau: FAQ je Leistung, Glossar, „Aktuelles" | mehr Sichtbarkeit bei Suchanfragen, weniger Telefonrückfragen | 1.400 € |
+| O3 | Inhaltsausbau: FAQ je Leistung, Checklisten, Glossar, „Aktuelles" | mehr Sichtbarkeit bei Suchanfragen und in KI-Antworten, weniger Telefonrückfragen | 1.400 € |
 | O4 | Wartung „Aktiv": Monitoring, 2 h Änderungen/Monat, Quartalsbericht | Seite bleibt aktuell und schnell | 149 €/Monat |
 | O4a | Wartung „Basis": Monitoring, TLS-Prüfung, 1 h Änderungen/Quartal | minimale Absicherung | 69 €/Monat |
 | O5 | Kontaktformular mit eigenem Endpunkt, AVV, Spam-Schutz | Komfort für Besucher | 900 € |
-| O6 | Local SEO: Google-Unternehmensprofil, Bing Places, Verzeichnisse | Sichtbarkeit bei „Notar Heilbronn" | 700 € |
+| O6 | Local SEO: Google-Unternehmensprofil, Bing Places, Verzeichnisse, einheitliche NAP-Daten | Sichtbarkeit bei „Notar Heilbronn" | 700 € |
 | O7 | E-Mail-Härtung: DMARC, DKIM, TLS-Reporting (mit NotarNet) | Schutz vor gefälschten Notar-Mails | 450 € |
+| O8 | KI-Sichtbarkeit messen: Prompt-Panel (25 Fragen × 5 Engines), Server-Log-Auswertung, monatlicher Kurzbericht | Sie sehen, ob und wie Sie zitiert werden — ohne Tracking | auf Anfrage |
+
+O8 wird nach Umfang kalkuliert (Richtwert 0,5 PT/Monat) und ist mit O4 kombinierbar. Es ersetzt
+keine Inhaltsarbeit: Messen zeigt den Ist-Zustand, O3 verändert ihn.
 
 ---
 
@@ -133,6 +139,7 @@ der Cutover entsprechend — die Umsetzung läuft unabhängig davon weiter.
 | eigene Domain in Canonical und Sitemap | Sichtbarkeit, die Ihnen gehört und nicht dem Baukasten |
 | keine Cookies, kein Banner, keine Fremdsysteme | Datenschutz, der der Erklärung entspricht — und ein ruhigerer erster Eindruck |
 | WCAG 2.2 AA | Nutzbar für alle, inkl. älterer Zielgruppe mit Sehschwäche |
+| Entity-Graph und Antwortblöcke | In Suche und KI-Antworten klar als Notariat in Heilbronn erkennbar — Chance auf Zitate, keine Garantie |
 | Git + Pipeline + Rollback | Änderungen sind nachvollziehbar und in Minuten rückgängig zu machen |
 | Dokumentation + Einweisung | Sie sind nicht von einer Person oder einem Anbieter abhängig |
 
@@ -175,5 +182,7 @@ Wenn ja: Eine E-Mail mit „Beauftragung Position 1" genügt, wir starten in der
 
 ---
 
-*Erstellt am 29.11.2026 · Alle technischen Angaben beruhen auf der Messung vom 29.11.2026 und sind im
-Repository (`_research/facts.json`, `docs/01-ist-analyse.md`) belegt.*
+*Erstellt am 29.11.2026 · Aktualisiert am 30.11.2026 (H0: Entity-Graph, Antwortblöcke,
+AI-Crawler-Policy) · Alle technischen Angaben beruhen auf der Messung vom 29.11.2026 und sind im
+Repository (`_research/facts.json`, `docs/01-ist-analyse.md`) belegt. Die Einordnung von SEO, GEO,
+AEO und LLMO steht in `docs/11-seo-geo-aeo-llmo.md`, das Umsetzungsprotokoll in `docs/12-h0-umsetzung.md`.*

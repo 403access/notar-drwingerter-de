@@ -38,11 +38,12 @@ Runde.
 
 **Ziel:** Sichtbarkeit bei konkreten Suchanfragen, weniger Telefonrückfragen.
 **Umfang:** je Leistungsseite 4–6 Fragen („Was kostet ein Kaufvertrag bei 400.000 €?",
-„Was bringe ich zum Notartermin mit?"), Glossar mit 20 Begriffen, `/aktuelles/` für Urlaub,
-Schließzeiten, Änderungen.
+„Was bringe ich zum Notartermin mit?"), Checklisten „Das bringe ich mit", Gebührenbeispiele,
+Glossar mit 20 Begriffen, `/aktuelles/` für Urlaub, Schließzeiten, Änderungen.
 **Warum:** Die Seite beantwortet heute „was", aber nicht „wie viel" und „was muss ich mitbringen".
-Genau das sind die Anrufe.
-**Aufwand:** 2 PT (Redaktion + Struktur + JSON-LD `FAQPage`).
+Genau das sind die Anrufe — und genau daraus entstehen zitierfähige Antworten für KI-Suche.
+**Aufwand:** 2 PT (Redaktion + Struktur + JSON-LD `FAQPage`). Gebührenbeispiele erst nach Freigabe
+durch den Notar; siehe `11-seo-geo-aeo-llmo.md` §6.2.
 **Risiko:** rechtliche Aussagen in FAQ (Haftung) → Formulierungen „typischerweise", Verweis auf
 Einzelfall. Pflegeaufwand.
 **Voraussetzung:** Freigabe durch den Notar; keine Rechtsberatung im Einzelfall.
@@ -71,6 +72,7 @@ Datenschutzerklärung.
 **Umfang:** Google-Unternehmensprofil (Kategorie „Notar", Öffnungszeiten, Fotos, Leistungen),
 Bing Places, einheitliche NAP-Daten (Name, Adresse, Telefon) auf allen Verzeichnissen,
 Verlinkung von `notar.de`-Profil, Bewertungsstrategie (dezent, berufsrechtlich zulässig).
+Nach Verifikation der Profile: `sameAs` im JSON-LD ergänzen (bewusst nicht in H0, siehe `12`).
 **Warum:** Die organische Sichtbarkeit einer 17-Seiten-Site ist begrenzt; das Unternehmensprofil
 liefert den größten Teil der lokalen Auffindbarkeit.
 **Aufwand:** 1 PT initial, 0,5 PT/Jahr Pflege.
@@ -107,7 +109,9 @@ Header in CI (bereits im Apache-Test enthalten).
 
 **Ziel:** Wissen, welche Seiten gesucht werden, ohne Tracking.
 **Umfang:** Auswertung der Server-Logs (keine Cookies, keine IP-Speicherung über 24 h), monatlicher
-Report: Seitenaufrufe, 404-Liste, Referrer-Domains (aggregiert).
+Report: Seitenaufrufe, 404-Liste, Referrer-Domains (aggregiert), AI-Referrals
+(`chatgpt.com`, `perplexity.ai`, `copilot.microsoft.com`, `gemini.google.com`) und Bot-Hits
+(GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot). Ergänzend das Prompt-Panel aus `11` §7.
 **Warum:** Die Frage „welche Leistung interessiert?" ist mit Logs beantwortbar; dafür braucht es
 kein Google Analytics und kein Consent-Banner.
 **Aufwand:** 0,5 PT initial, 0,25 PT/Monat.
