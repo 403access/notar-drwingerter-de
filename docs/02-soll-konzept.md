@@ -87,7 +87,7 @@ Deshalb: Telefonnummer als klickbarer `tel:`-Link, keine Karussells, keine Overl
 | Seite | Zweck | Primäre Handlung | Länge |
 | --- | --- | --- | --- |
 | Startseite | Orientierung + Vertrauen | Anrufen | 4 Abschnitte, ~450 Wörter |
-| /leistungen/ | Auswahl erleichtern | passende Leistung öffnen | 6 Karten + 1 Absatz |
+| /leistungen/ | Auswahl erleichtern | passende Leistung öffnen | Register mit 6 Zeilen + 1 Absatz |
 | Leistungsdetail | erklären, Ängste nehmen | Anrufen / Formular | 300–450 Wörter, 4–6 Absätze |
 | /kosten/ | Kostenangst vorwegnehmen | Gebührenrechner (extern) / Anrufen | ~500 Wörter |
 | /notar/ | Person und Kompetenz | Kontakt | Vita als Liste |

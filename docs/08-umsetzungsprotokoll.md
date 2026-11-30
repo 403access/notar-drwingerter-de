@@ -9,7 +9,8 @@ spätere Änderungen.
 ## B1 — Designsystem
 
 **Gebaut:** Eine CSS-Datei (`site/assets/css/style.css`, 17 KB) mit Tokens, Reset, Basis-Typografie,
-Layout, 18 Komponenten, Zuständen, Print- und Reduced-Motion-Regeln.
+Layout, den Komponenten (Rail, Register, Track, dunkle Bühne, Panels, Tabellen, Hinweise),
+Zuständen, Print- und Reduced-Motion-Regeln.
 
 | Entscheidung | Begründung |
 | --- | --- |
