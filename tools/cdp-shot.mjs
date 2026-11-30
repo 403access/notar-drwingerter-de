@@ -60,7 +60,8 @@ const h = await send("Runtime.evaluate", {
   expression: "document.documentElement.scrollHeight",
   returnByValue: true,
 });
-const fullHeight = Math.min(Number(h.result.value), mobile ? 1800 : 4200);
+const cap = Number(process.argv[6] || (mobile ? 1800 : 4200));
+const fullHeight = Math.min(Number(h.result.value), cap);
 await send("Emulation.setDeviceMetricsOverride", {
   width,
   height: fullHeight,

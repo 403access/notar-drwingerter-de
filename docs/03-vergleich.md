@@ -22,10 +22,10 @@ in `site/` (`npm run verify`, `npm run a11y`, Lighthouse), nicht geschätzt.
 | --- | --- | --- | --- |
 | Erreichbarkeit (Seite statt Login) | 72,5 % der Aufrufe | 100 % | – |
 | Transportverschlüsselung | HTTPS → **HTTP** | HTTPS erzwungen, HSTS (`max-age=31536000`) | – |
-| Seitengewicht (HTML + CSS + Assets) | ~3.100 KB | **25–33 KB** | **~100 ×** |
+| Seitengewicht (HTML + CSS + Assets) | ~3.100 KB | **32–40 KB** | **~90 ×** |
 | Größtes Einzelasset | 2.461 KB (PNG-Hero) | 18 KB (CSS); Hero ohne Bild | – |
 | JavaScript | 494 KB, 11 Bibliotheken (jQuery 1.7 u. a.) | **0 Byte** | – |
-| CSS | 79 KB aus 5 Dateien | 18,0 KB, 1 Datei | 4 × |
+| CSS | 79 KB aus 5 Dateien | 22,1 KB, 1 Datei | 3,6 × |
 | Externe Requests | ~19 (strato-editor.com, web4business) | **0** | – |
 | TTFB | 1,06–1,55 s | statisch (kein Server-Rendering) | – |
 | LCP mobil (Lighthouse, lokal) | – | **~0,9 s** | – |

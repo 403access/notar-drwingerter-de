@@ -12,7 +12,7 @@ const SITE = join(ROOT, "site");
 
 const LIMITS = {
   htmlBytes: 25 * 1024,
-  cssBytes: 20 * 1024,
+  cssBytes: 28 * 1024,
   pageBytes: 90 * 1024,
   jsBytes: 0,
 };

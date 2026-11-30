@@ -118,7 +118,8 @@ viel Weißraum, eine Farbe, eine Schriftfamilie mit Serifen für Überschriften.
 | `--paper` | `#fbfaf7` | Seitenhintergrund | – |
 | `--paper-alt` | `#f2efe8` | Abschnittsflächen | – |
 | `--brand` | `#152a45` | Kopfbereich, Buttons | 13,6 : 1 |
-| `--accent` | `#8a6a2f` | Linien, Nummern, kleine Akzente (nie Fließtext < 16 px) | 5,0 : 1 |
+| `--accent` | `#8a6a2f` | Linien, Flächen, Buttons (nicht als Fließtext) | – |
+| `--accent-text` | `#7a5c27` | kleine Texte (Eyebrow, Nummern) | 5,4 : 1 |
 | `--line` | `#dcd6c9` | Trennlinien | – |
 | `--focus` | `#0b63c5` | Fokusring (3 px, 2 px Offset) | 6,0 : 1 |
 
@@ -134,8 +135,10 @@ Alle Textkombinationen erreichen mindestens 4,5 : 1 (geprüft, siehe `site/READM
 
 ### Komponenten (alle in `site/assets/css/style.css`)
 
-`skip-link` · `site-header` (Wortmarke + `details`-Navigation) · `hero` · `lede` ·
-`card-grid` / `card` · `steps` (Ablauf 1-2-3) · `hours-table` · `contact-panel` ·
+`skip-link` · `site-header` (Wortmarke + umbrechende Navigation) · `hero` · `lede` ·
+**`rail`** (Abschnittskopf mit schmaler Randspalte und Nummer) · **`ledger`** (Leistungen als Register
+mit Zeilen-Hover) · **`track`** (Ablauf als Linie mit Knoten) · **`band--ink`** (dunkle Bühne) ·
+**`principles`** (vier Begriffe des Berufsstands) · `hours-table` · `contact-panel` ·
 `note` (rechtlicher Hinweis) · `breadcrumb` · `site-footer` · `focus-ring` · `print`
 
 Bewusst **nicht**: Karussell, Tabs, Accordion, Modal, Cookie-Banner, Chat-Widget.

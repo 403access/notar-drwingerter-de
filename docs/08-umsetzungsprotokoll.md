@@ -112,7 +112,7 @@ Ankerziele; `tools/check-budget.mjs` parst jeden JSON-LD-Block (valides JSON). L
 | Messung | Wert |
 | --- | --- |
 | HTML pro Seite | 3,6–11,8 KB |
-| HTML + CSS + Icons pro Seite | 24–32 KB |
+| HTML + CSS + Icons pro Seite | 32–40 KB |
 | Lighthouse mobil | 100 / 100 / 100 / 100 |
 | LCP (lokal) | ~0,9 s |
 | CLS | 0,000 |
