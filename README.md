@@ -37,7 +37,7 @@ kein Cookie-Banner — und **keine externen Requests** beim Seitenaufruf.
 | `docs/05-hosting-und-uebergabe.md` | Wo die Seite heute liegt, Zielarchitektur, Deployment, Cutover, Übergabe, Rollback |
 | `docs/06-angebot.md` | Angebot (Deutsch, kundenfähig) |
 | `docs/07-anschreiben.md` | Out-Reach (Telefon-Einstieg, E-Mail, Follow-up, UWG-Hinweis) |
-| `docs/08-umsetzungsprotokoll.md` | Positionsprotokoll B1–B8, C1–C4: was gebaut wurde und wie es geprüft ist |
+| `docs/08-umsetzungsprotokoll.md` | Positionsprotokoll B1–B9, C1–C4: was gebaut wurde und wie es geprüft ist |
 | `docs/09-optionen.md` | Dossiers zu E1–E9 (Fotos, Marke, FAQ, Formular, Local SEO, DMARC …) |
 | `docs/10-launch-checkliste.md` | Abhakliste für den Cutover inkl. Rollback und Abnahmekriterien |
 | `docs/11-seo-geo-aeo-llmo.md` | Lagebild 2026: SEO vs. GEO vs. AEO vs. LLMO, Ist-Lücken, Maßnahmenplan, Messung |

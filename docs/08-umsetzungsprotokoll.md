@@ -1,4 +1,4 @@
-# 08 — Umsetzungsprotokoll (Phase 2 und 3)
+# 08 — Umsetzungsprotokoll (Phase 2, 3 und H0)
 
 **Zweck:** Zu jeder Position der Roadmap steht hier, *was genau* gebaut wurde, *warum so*, *wo* es
 liegt und *wie* es geprüft ist. Das ist der Nachweis für die Abnahme — und die Landkarte für
@@ -103,6 +103,7 @@ Berufsbezeichnung, Haftpflicht, USt-IdNr.; Verantwortlicher, Logfiles, Rechte, A
 
 **Geprüft:** `tools/check-links.mjs` validiert Canonical-Pfad, Sitemap-Vollständigkeit und
 Ankerziele; `tools/check-budget.mjs` parst jeden JSON-LD-Block (valides JSON). Lighthouse SEO = 100.
+**Erweiterung:** B9 ergänzt den Entity-Graph, `Service`-/`WebPage`-Knoten und die AI-Crawler-Policy.
 **Offen:** Nach Livegang Search Console, Sitemap einreichen, 404-Report beobachten (D3).
 
 ---
@@ -115,7 +116,7 @@ Ankerziele; `tools/check-budget.mjs` parst jeden JSON-LD-Block (valides JSON). L
 | Messung | Wert |
 | --- | --- |
 | HTML pro Seite | 3,6–11,8 KB |
-| HTML + CSS + Icons pro Seite | 32–40 KB |
+| HTML + CSS + Icons pro Seite | 33–44 KB |
 | Lighthouse mobil | 100 / 100 / 100 / 100 |
 | LCP (lokal) | ~0,9 s |
 | CLS | 0,000 |
@@ -150,6 +151,39 @@ Seite nutzt. Sechs Links passen auch mobil sichtbar. Das entfällt: Fokusfallen,
 JS-Ausfälle, 40 Zeilen Code, die niemand wartet.
 
 **Geprüft:** Bedienung mit deaktiviertem JavaScript (trivial: es gibt keins), Tastatur, 390/768/1440 px.
+
+---
+
+## B9 — GEO/AEO-Fundament (H0)
+
+**Gebaut:** Die Maßnahmen A1–A6 aus `11-seo-geo-aeo-llmo.md` §6.1, vollständig protokolliert in
+`12-h0-umsetzung.md`.
+
+* **Entity-Graph** auf der Startseite: `WebSite`, `Notary`, `Person` (gemeinsame `@id` mit `/notar/`),
+  `OfferCatalog` mit sechs Leistungen; `areaServed` Stadt + Landkreis Heilbronn.
+* **Leistungsseiten:** je ein `Service`- und `WebPage`-Knoten (`dateModified`), dazu der Antwortblock
+  „Auf einen Blick“ mit vier Fakten direkt unter der H1 und zwei zusätzliche interne Links
+  (Kosten, Formulare).
+* **Personenseite:** `Person` um `url`, `image`, `alumniOf`, `memberOf` ergänzt, plus `WebPage`-Knoten.
+* **Crawler-Policy:** `robots.txt` mit expliziten Gruppen für Such-/Antwortmaschinen und
+  Trainings-Crawler; `llms.txt` als Kurzprofil.
+* **Gestaltung:** `.glance`-Komponente, Cache-Version `2026-11-30-3`.
+
+| Entscheidung | Begründung |
+| --- | --- |
+| `sameAs` bewusst weggelassen | Es gibt noch keine verifizierte Profil-URL (GBP, `notar.de`); erfundene URLs wären schlechter als keine. Nachtrag nach E5. |
+| Kein `FAQPage` in H0 | Die FAQ-Inhalte fehlen noch (E3); leeres Markup wäre Schema-Stuffing. |
+| `llms.txt` ohne Erwartung | Google nutzt die Datei nicht, es gibt keinen messbaren Effekt. 30 Zeilen Hygiene, kein Projekt. |
+| Kein `AggregateRating` | Selbst erhobene Bewertungen sind laut Google-Richtlinien unzulässig und berufsrechtlich heikel. |
+| Antwortblock ohne eigene `h2` | Keine Verschiebung der Dokumentstruktur, keine zusätzliche Landmark für Screenreader. |
+| Keine neuen Rechtsaussagen | Die Blöcke fassen vorhandene Seitentexte zusammen; Gebühren und Fristen bleiben E3/B3 vorbehalten. |
+
+**Geprüft:** `npm run verify` (HTML, CSS, Budgets, 506 interne Links), `npm run a11y` (0 Verstöße,
+2 Viewports), `npm run lhci` (5 URLs × 3 Läufe, alle Assertions). Budget: HTML max. 16,7 KB,
+Seite max. 43,5 KB, CSS 23,3 KB, JS 0 B. Sichtprüfung 1280 px und 390 px.
+**Abnahme:** 6 von 6 Leistungsseiten mit Antwortblock; 3 statt 1 JSON-LD-Knoten auf der Startseite;
+Crawler-Policy explizit; alle Gates grün.
+**Offen:** `sameAs` (E5), FAQ/Checklisten/Gebührentabelle (E3/B1–B3), Messung (E8/C1–C3).
 
 ---
 

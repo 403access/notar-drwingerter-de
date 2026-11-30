@@ -39,6 +39,10 @@ Verantwortlich: **A** = Notariat, **D** = Dienstleister.
 - [ ] Tastaturdurchlauf auf Startseite, Leistungsseite, Kontakt
 - [ ] Zoom 200 % ohne Verlust
 - [ ] `sitemap.xml` enthält alle Seiten, `robots.txt` zeigt auf die eigene Domain
+- [ ] JSON-LD valide; `WebSite`, `Notary`, `Person`, `Service`, `WebPage` vorhanden; kein `AggregateRating`
+- [ ] `robots.txt` erlaubt Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ClaudeBot; `llms.txt` liefert 200
+- [ ] Antwortblock „Auf einen Blick“ auf allen sechs Leistungsseiten vorhanden
+- [ ] `dateModified` und sichtbares „Stand“ stimmen überein
 - [ ] 404-Seite liefert Status 404 (nicht 200)
 - [ ] TLS-Zertifikat gültig für Apex **und** `www`
 
@@ -60,6 +64,9 @@ Verantwortlich: **A** = Notariat, **D** = Dienstleister.
 - [ ] Alte URL-Stichprobe: `/LEISTUNGEN/IMMOBILIEN/` → 301 auf `/leistungen/immobilien/`
 - [ ] Search Console: Property bestätigt, Sitemap eingereicht
 - [ ] Bing Webmaster Tools: Sitemap eingereicht
+- [ ] Search Console: AI-Performance-Report gesichtet (seit Juni 2026, ohne Klicks/Queries)
+- [ ] Server-Log: Such-/Antwortbots werden mit 200 bedient (keine 403/404)
+- [ ] Prompt-Panel-Baseline erfasst (25 Fragen × 5 Engines, 3 Läufe)
 - [ ] 404-Report nach 24 h: keine Häufung alter URLs
 - [ ] Lighthouse/PageSpeed gegen Produktion (mobil)
 - [ ] Uptime-Monitor aktiv (`/` und `/notariat/`), Alarm an Büro-Adresse
@@ -88,5 +95,7 @@ Verantwortlich: **A** = Notariat, **D** = Dienstleister.
 | Seitengewicht | ≤ 90 KB pro Seite |
 | Barrierefreiheit | axe: 0 Verstöße in Desktop und Mobil |
 | Alt-URLs | 25/25 liefern 301 auf das dokumentierte Ziel |
+| Strukturierte Daten | JSON-LD valide; `WebSite`, `Notary`, `Person`, `Service`, `WebPage` vorhanden |
+| AI-Crawler | 200 für Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ClaudeBot; `llms.txt` erreichbar |
 | Rechtstexte | 0 offene `PRUEFEN`-Marker |
 | Pflege | Eine Öffnungszeit ist in < 10 Minuten durch das Büro änderbar (Testlauf) |

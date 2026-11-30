@@ -17,7 +17,7 @@
 | Z3 | Rechtssicherheit | Impressum + Datenschutz vollständig, keine falschen Aussagen, keine Drittanbieter |
 | Z4 | Geschwindigkeit | ≤ 60 KB HTML+CSS pro Seite, LCP < 1,5 s mobil, 0 externe Requests |
 | Z5 | Barrierefreiheit | WCAG 2.2 AA, axe 0 Verstöße (Desktop + Mobil), voll per Tastatur bedienbar |
-| Z6 | Auffindbarkeit | Saubere Canonicals, je Seite eigener Title/Description, `Notary`-JSON-LD, Sitemap |
+| Z6 | Auffindbarkeit | Canonicals, Title/Description je Seite, Entity-Graph (`WebSite`/`Notary`/`Person`/`Service`), Antwortblöcke, Sitemap |
 | Z7 | Pflegbarkeit | Inhaltsänderung = eine HTML-Datei bearbeiten, ein Commit, CI prüft, Deploy |
 | Z8 | Datenschutz by Design | Keine Cookies, kein Tracking, keine Einbettungen → kein Banner nötig |
 
@@ -195,10 +195,11 @@ site/                         ← genau das, was auf den Server geht
 ├── datenschutz/index.html
 ├── 404.html
 ├── robots.txt
+├── llms.txt                  ← Kurzprofil für Sprachmodelle (ohne Ranking-Wirkung)
 ├── sitemap.xml
 ├── .htaccess                 ← Redirects, HTTPS, Header, Caching, 404
 └── assets/
-    ├── css/style.css         ← eine Datei, ~14 KB
+    ├── css/style.css         ← eine Datei, ~23 KB
     ├── img/                  ← Logo (SVG), Favicon, OG-Bild
     └── README.md             ← Bildvorgaben
 ```
@@ -243,7 +244,7 @@ halbfertige Attrappe.
 | Ressource | Budget |
 | --- | --- |
 | HTML pro Seite | ≤ 25 KB unkomprimiert |
-| CSS gesamt | ≤ 18 KB unkomprimiert |
+| CSS gesamt | ≤ 28 KB unkomprimiert (aktuell 23,3 KB) |
 | JavaScript | **0 KB** |
 | Bilder above the fold | 0 KB (typografischer Hero) |
 | Externe Requests | **0** |
@@ -259,7 +260,7 @@ Details in `05-hosting-und-uebergabe.md`. Kurzfassung:
 
 ---
 
-## 6. SEO-Konzept
+## 6. SEO-, GEO- und AEO-Konzept
 
 * **Eine Domain, ein Kanon:** `https://notar-drwingerter.de/` (ohne `www`), `www` → 301 auf Apex.
 * Canonical auf jeder Seite selbstreferenziell.
@@ -267,12 +268,17 @@ Details in `05-hosting-und-uebergabe.md`. Kurzfassung:
   Startseite: `Notar in Heilbronn – Dr. Alexander Wingerter`.
 * Description je Seite, 140–160 Zeichen, Nutzen + Ort + Handlungsaufforderung.
 * Open Graph + Twitter-Card mit einem 1200 × 630-Bild (eigenes, ohne Personen).
-* JSON-LD `Notary` (schema.org) mit Name, Adresse, Telefon, Fax, E-Mail, Öffnungszeiten,
-  `areaServed` Heilbronn/Region, `url`, `logo`; `Person` für den Notar; `BreadcrumbList` auf Unterseiten.
-* Sitemap mit `<lastmod>`, robots.txt mit Sitemap-Verweis auf die **eigene** Domain.
-* Interne Verlinkung: jede Leistungsseite verlinkt zwei verwandte Leistungen + Kosten + Kontakt.
+* JSON-LD als `@graph`: `WebSite`, `Notary`, `Person` mit gemeinsamer `@id`; je Leistungsseite
+  `Service` + `WebPage` (`dateModified`); `BreadcrumbList` auf Unterseiten; `OfferCatalog` auf der
+  Startseite. `sameAs` erst nach Verifikation der Profile (E5) — keine erfundenen URLs.
+* **Antwortblock „Auf einen Blick“** unter der H1 jeder Leistungsseite: 3–4 belegbare Fakten in
+  25–35 Wörtern. Das ist die AEO-Formatregel; er ersetzt keinen Fließtext.
+* Sitemap mit `<lastmod>`; `robots.txt` mit Sitemap-Verweis und expliziter AI-Crawler-Policy;
+  `llms.txt` als Kurzprofil ohne Ranking-Erwartung.
+* Interne Verlinkung: jede Leistungsseite verlinkt zwei verwandte Leistungen + Kosten + Formulare.
 * Alt-URLs 301 (kein 302, keine Kette), damit vorhandene Rankings übertragen werden.
-* Nach Launch: Search Console, Sitemap einreichen, 404-Report beobachten (D3).
+* Nach Launch: Search Console, Sitemap einreichen, 404-Report beobachten (D3); Zitate und
+  AI-Referrals über Prompt-Panel und Server-Logs messen (E8/O8).
 
 ---
 

@@ -189,11 +189,15 @@ Fünf Grundsätze:
 | # | Maßnahme | Datei / Ort | Wirkung |
 | --- | --- | --- | --- |
 | A1 | **Entity-Graph ausbauen:** `@graph` mit `WebSite`, `Notary`, `Person`, `Service`; `sameAs`, `memberOf`, `founder`, `areaServed`, `knowsAbout` | `site/index.html`, `site/notar/index.html` | eindeutige Entität statt drei loser Knoten |
-| A2 | **Antwortblock** „Auf einen Blick“ (40–60 Wörter, 3–4 Fakten) direkt unter der H1, auf jeder Leistungsseite | 6 Leistungsseiten | AEO-Format, zitierfähig |
+| A2 | **Antwortblock** „Auf einen Blick“ (25–35 Wörter, 3–4 Fakten) direkt unter der H1, auf jeder Leistungsseite | 6 Leistungsseiten | AEO-Format, zitierfähig |
 | A3 | **Datum:** `dateModified` im JSON-LD plus sichtbares „Stand: November 2026“ | alle Inhaltsseiten | Frische-Signal, Vertrauen |
 | A4 | **Interne Verlinkung** Leistung → Kosten → Formular → Kontakt, beschreibende Ankertexte | alle Seiten | Kontext für Crawler und Leser |
 | A5 | **`robots.txt` explizit** statt `User-agent: *`; AI-Policy dokumentieren | `site/robots.txt` | bewusste Entscheidung statt Zufall |
 | A6 | **`llms.txt`** nur als 15-Minuten-Hygiene, ohne Erwartung | `site/llms.txt` | keine |
+
+**Umsetzungsstand 30.11.2026:** A1–A6 sind umgesetzt (Protokoll: `12-h0-umsetzung.md`).
+`sameAs` bleibt bewusst offen, bis die Profil-URLs aus E5 verifiziert sind. Das sichtbare Datum
+trägt bereits der Footer („Stand: November 2026“); ein zweites Datum im Artikel wäre Scheingenauigkeit.
 
 ### 6.2 In 2–4 Wochen — H1, ca. 3 PT
 
