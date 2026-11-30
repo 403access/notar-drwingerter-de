@@ -32,6 +32,22 @@ npm run preview:serve  # http://localhost:8081
 
 `_preview/` ist ein **Artefakt**, kein Quelltext: Änderungen immer in `site/` machen.
 
+## Zweite Darstellung „Warm“ (Themenwechsel ohne JavaScript)
+
+Im Kopfbereich jeder Seite sitzt ein kleiner Wechsler **„Darstellung · Klassisch / Warm“**.
+Er schaltet rein über CSS zwischen zwei Bildsprachen um — ohne JavaScript, ohne Cookie:
+
+* **Klassisch** (Standard): die bisherige, kühle Navy-/Messing-Optik.
+* **Warm** (Anker `#theme-warm`): wärmere Terracotta-/Cremetöne, weichere Flächen und
+  sieben SVG-Platzhalter-Motive (Hero + je ein Leistungsfeld), an deren Stelle später echte
+  Fotos treten.
+
+Technik: `<meta id="theme-warm">` im `<head>` jeder Seite + CSS-Selektor
+`html:has(meta#theme-warm:target) { … }` (siehe `assets/css/style.css`, Abschnitt 11). Der
+Wechsel ist bewusst ein reines URL-Anker-Feature; er persistiert nicht über Seitenwechsel
+hinweg und setzt `:has()` voraus (alle aktuellen Browser). Ohne `:has()` bleibt die Seite
+korrekt im Klassik-Thema lesbar.
+
 ## Lokal ansehen
 
 ```bash

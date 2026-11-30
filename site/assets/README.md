@@ -3,6 +3,13 @@
 Die Seite kommt **ohne Fotografien** aus. Das ist Absicht: schneller, rechtlich unbedenklich
 und ohne fremde Bildsprache. Sobald eigenes Material vorliegt, gelten diese Vorgaben.
 
+> **Alternative Darstellung „Warm“:** In der zweiten, einladenderen Ansicht (Anker `#theme-warm`)
+> erscheinen vorerst sieben Platzhalter-Motive als Inline-SVG — `hero-warm.svg` (Hero) sowie
+> `immobilien|unternehmen|vererben|schenken|familie|notfallvorsorge.svg` (je ein Leistungsfeld).
+> Sie sind bewusst unverbindlich und **nicht** als Produktion gedacht. Sobald Fotorechte geklärt
+> sind, ersetzen echte Fotos diese SVGs — die `<img>`-Slots (`class="hero__figure"` und
+> `class="ledger__thumb"`, im HTML bereits vorhanden) bleiben dieselben.
+
 ## Formate und Budgets
 
 | Platz | Datei | Formatfolge | Maße | Budget |

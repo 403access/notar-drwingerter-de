@@ -1,5 +1,5 @@
 @charset "utf-8";
-/* version: 2026-11-30-3 */
+/* version: 2026-11-30-4 */
 /* ==========================================================================
    Notar Dr. Alexander Wingerter — Stylesheet
    Keine Abhängigkeiten, keine Web-Fonts, keine externen Ressourcen.
@@ -302,10 +302,30 @@ hr {
   align-items: start;
 }
 
+.hero__figure {
+  display: none;
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(247, 245, 239, 0.18);
+}
+
+.hero__figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 @media (min-width: 60rem) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr) 20rem;
     gap: var(--space-5);
+  }
+
+  /* In der warmen Darstellung rückt das Bildmotiv als eigene Spalte daneben. */
+  html:has(meta#theme-warm:target) .hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) 19rem;
   }
 }
 
@@ -542,6 +562,26 @@ hr {
 }
 
 .ledger__arrow { display: none; }
+
+.ledger__thumb {
+  display: none;
+  grid-column: 1 / -1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+
+.ledger__thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+}
+
+@media (min-width: 52rem) {
+  .ledger__thumb { aspect-ratio: auto; }
+  .ledger__thumb img { aspect-ratio: 16 / 5; }
+}
 
 .ledger > li:hover { background: rgba(21, 42, 69, 0.04); }
 
@@ -914,6 +954,129 @@ hr {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+}
+
+/* ==========================================================================
+   11 — Alternative Darstellung „Warm"
+   Zweite, einladendere Bildsprache als Gegenentwurf zum kühlen Klassik-Thema.
+   Aktiviert sich rein über CSS, wenn die URL den Anker #theme-warm trägt
+   (siehe <meta id="theme-warm"> im <head> jeder Seite). Kein JavaScript.
+   ========================================================================== */
+html:has(meta#theme-warm:target) {
+  --ink: #3c2a1c;
+  --ink-soft: #6d5a49;
+  --paper: #fdf8f1;
+  --paper-alt: #f6ecdf;
+  --ink-deep: #2a1b10;
+  --line: #e7d9c6;
+  --line-strong: #c4ae94;
+  --brand: #4a2e16;
+  --on-brand: #fbf3e7;
+  --accent: #a3522a;
+  --accent-text: #8a3f1e;
+  --accent-soft: #f4e1d2;
+  --radius: 6px;
+
+  & body { background-image: none; }
+
+  & .site-header {
+    background: linear-gradient(180deg, #5a3a1f 0%, #4a2e16 100%);
+    border-bottom-color: #c98a5a;
+  }
+
+  & .brand__eyebrow, & .brand__role { color: #e6cdb0; }
+
+  & .hero {
+    background-color: #4a2e16;
+    background-image: radial-gradient(110% 130% at 85% 0%, #7a4c25 0%, #4a2e16 52%, #2a1b10 100%);
+  }
+
+  & .hero::before { background-image: radial-gradient(120% 90% at 88% 18%, rgba(255, 216, 170, 0.16) 0%, rgba(255, 216, 170, 0) 55%); }
+  & .hero h1 { color: #fdf6ea; }
+  & .hero .lede { color: #f0dfc9; }
+  & .hero__eyebrow { color: #e0a06a; }
+
+  & .hero__card { border-color: rgba(251, 243, 231, 0.22); background: rgba(251, 243, 231, 0.06); border-radius: var(--radius); }
+  & .hero__card-label { color: #e0a06a; }
+  & .hero__card p, & .hero__card dl { color: #f0dfc9; }
+  & .hero__card dt { color: #d9b894; }
+  & .hero__card hr { border-top-color: rgba(251, 243, 231, 0.2); }
+
+  & .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff8f0; }
+  & .btn--primary:hover { background: #7f3c1b; border-color: #7f3c1b; }
+  & .btn--ghost { border-color: rgba(251, 243, 231, 0.55); color: var(--on-brand); }
+  & .btn--ghost:hover { background: rgba(251, 243, 231, 0.1); }
+
+  & .section--alt { background: var(--paper-alt); border-block-color: var(--line); }
+  & .section--alt::before {
+    background-image:
+      radial-gradient(95% 75% at 8% 0%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 62%),
+      radial-gradient(75% 65% at 100% 100%, rgba(163, 82, 42, 0.08) 0%, rgba(163, 82, 42, 0) 72%);
+  }
+
+  & .ledger { border-top-color: var(--ink); }
+  & .ledger > li:hover { background: rgba(74, 46, 22, 0.045); }
+
+  & .band--ink { background: var(--ink-deep); border-top-color: rgba(201, 138, 90, 0.5); }
+  & .band__num, & .band--ink .eyebrow, & .band--ink .rail__num { color: #d9a06a; }
+  & .band--ink .section__intro, & .band--ink p { color: #e0cdb8; }
+  & .band--ink h2, & .band--ink h3 { color: #fdf6ea; }
+
+  & .panel { border-radius: var(--radius); }
+  & .panel--top { border-top-color: var(--accent); }
+
+  & .principles { background: var(--line); border-color: var(--line); }
+  & .principles > li { background: var(--paper); }
+
+  & .glance { border-top-color: var(--accent); background: var(--paper-alt); }
+  & .note { border-left-color: var(--accent); background: var(--accent-soft); }
+  & .timeline li::before { background: var(--accent); }
+
+  & .site-footer { background: #24150a; color: #e6d4c0; }
+  & .site-footer a { color: #f6e8d6; text-decoration-color: #9a7d63; }
+  & .site-footer h2 { color: #f8efe2; }
+
+  & .hero__figure, & .ledger__thumb { display: block; }
+}
+
+/* 12 — Darstellungswechsler (reines CSS, per #theme-warm / #theme-klassik) -- */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+}
+
+.theme-switch__label {
+  color: #c9d3e0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+html:has(meta#theme-warm:target) .theme-switch__label { color: #e6cdb0; }
+
+.theme-switch a {
+  text-decoration: none;
+  color: var(--on-brand);
+  border: 1px solid rgba(247, 245, 239, 0.35);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  line-height: 1.4;
+}
+
+.theme-switch a:hover { border-color: var(--on-brand); }
+
+/* Klassik ist aktiv, solange #theme-warm nicht gesetzt ist. */
+.theme-switch a[href="#theme-klassik"] {
+  background: rgba(247, 245, 239, 0.12);
+  border-color: rgba(247, 245, 239, 0.5);
+}
+
+html:has(meta#theme-warm:target) .theme-switch a[href="#theme-warm"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff8f0;
 }
 
 /* 10 — Feineinstellungen --------------------------------------------------- */

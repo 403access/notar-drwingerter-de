@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Warme Illustration eines Notariats-Eingangs in der Abendsonne">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c98a"/>
+      <stop offset="0.55" stop-color="#e8a05f"/>
+      <stop offset="1" stop-color="#c07a43"/>
+    </linearGradient>
+    <linearGradient id="facade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4526"/>
+      <stop offset="1" stop-color="#4a2e16"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3d8"/>
+      <stop offset="1" stop-color="#e8b877"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1180" cy="240" r="150" fill="#fff3d8" opacity="0.5"/>
+  <circle cx="1180" cy="240" r="90" fill="#fff7e6"/>
+  <rect y="470" width="1600" height="430" fill="#2a1b10"/>
+  <g>
+    <rect x="120" y="300" width="1360" height="360" rx="6" fill="url(#facade)"/>
+    <rect x="120" y="300" width="1360" height="26" fill="#3c2a1c"/>
+    <rect x="440" y="380" width="120" height="280" rx="2" fill="#7a4c25"/>
+    <rect x="1040" y="380" width="120" height="280" rx="2" fill="#7a4c25"/>
+    <rect x="260" y="410" width="110" height="150" rx="2" fill="#a06a35" opacity="0.75"/>
+    <rect x="680" y="410" width="110" height="150" rx="2" fill="#a06a35" opacity="0.75"/>
+    <rect x="850" y="410" width="110" height="150" rx="2" fill="#a06a35" opacity="0.75"/>
+    <rect x="1230" y="410" width="110" height="150" rx="2" fill="#a06a35" opacity="0.75"/>
+    <rect x="690" y="470" width="220" height="190" rx="4" fill="url(#glow)"/>
+    <rect x="706" y="486" width="188" height="158" rx="2" fill="#4a2e16"/>
+    <circle cx="806" cy="560" r="8" fill="#e0a06a"/>
+  </g>
+  <rect x="560" y="760" width="480" height="140" rx="70" fill="#24150a" opacity="0.85"/>
+  <text x="800" y="820" font-family="Georgia, serif" font-size="40" fill="#f6e2c8" text-anchor="middle">Herzlich willkommen</text>
+  <text x="800" y="868" font-family="Georgia, serif" font-size="24" fill="#e0b98a" text-anchor="middle">Notariat Dr. Alexander Wingerter · Heilbronn</text>
+</svg>
