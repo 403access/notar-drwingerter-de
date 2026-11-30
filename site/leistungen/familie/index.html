@@ -17,15 +17,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-2">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://notar-drwingerter.de/" },
-    { "@type": "ListItem", "position": 2, "name": "Leistungen", "item": "https://notar-drwingerter.de/leistungen/" },
-    { "@type": "ListItem", "position": 3, "name": "Familie", "item": "https://notar-drwingerter.de/leistungen/familie/" }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://notar-drwingerter.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Leistungen",
+          "item": "https://notar-drwingerter.de/leistungen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Familie",
+          "item": "https://notar-drwingerter.de/leistungen/familie/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://notar-drwingerter.de/leistungen/familie/#service",
+      "name": "Ehevertrag und familienrechtliche Vereinbarungen",
+      "serviceType": "Familienrecht",
+      "url": "https://notar-drwingerter.de/leistungen/familie/",
+      "provider": {
+        "@id": "https://notar-drwingerter.de/#notariat"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Heilbronn"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://notar-drwingerter.de/leistungen/familie/#webpage",
+      "url": "https://notar-drwingerter.de/leistungen/familie/",
+      "name": "Ehevertrag und Familie – Notar Heilbronn",
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://notar-drwingerter.de/#website"
+      },
+      "about": {
+        "@id": "https://notar-drwingerter.de/leistungen/familie/#service"
+      }
+    }
   ]
 }
 </script>
@@ -75,6 +122,16 @@
   <div class="article">
     <div class="wrap article__grid">
       <div class="article__body">
+        <div class="glance">
+          <p class="glance__title">Auf einen Blick</p>
+          <ul>
+            <li>Ehevertrag, Scheidungsfolgenvereinbarung und Fragen zur Adoption.</li>
+            <li>Der Notar berät beide Partner unparteiisch und achtet auf Ausgewogenheit.</li>
+            <li>Regelbar sind Zugewinn, Unterhalt, Versorgungsausgleich und Betriebsvermögen.</li>
+            <li>Kosten einer Beurkundung: Beispiele auf der <a href="/kosten/">Kostenseite</a>.</li>
+          </ul>
+        </div>
+
 
         <h2>Welche Fragen auftauchen</h2>
         <p>Das Zusammenleben wirft eine Reihe von Fragen auf, die selten am Anfang, aber fast immer irgendwann wichtig werden:</p>
@@ -126,6 +183,7 @@
             <li><a href="/leistungen/vererben/">Vererben</a></li>
             <li><a href="/leistungen/notfallvorsorge/">Vorsorgevollmacht</a></li>
             <li><a href="/kosten/">Kosten einer Beurkundung</a></li>
+            <li><a href="/formulare/">Alle Formulare im Überblick</a></li>
           </ul>
         </div>
       </aside>

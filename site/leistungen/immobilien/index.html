@@ -17,15 +17,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-2">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://notar-drwingerter.de/" },
-    { "@type": "ListItem", "position": 2, "name": "Leistungen", "item": "https://notar-drwingerter.de/leistungen/" },
-    { "@type": "ListItem", "position": 3, "name": "Immobilien", "item": "https://notar-drwingerter.de/leistungen/immobilien/" }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://notar-drwingerter.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Leistungen",
+          "item": "https://notar-drwingerter.de/leistungen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Immobilien",
+          "item": "https://notar-drwingerter.de/leistungen/immobilien/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://notar-drwingerter.de/leistungen/immobilien/#service",
+      "name": "Beurkundung von Immobilienkaufverträgen",
+      "serviceType": "Immobilienkaufvertrag",
+      "url": "https://notar-drwingerter.de/leistungen/immobilien/",
+      "provider": {
+        "@id": "https://notar-drwingerter.de/#notariat"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Heilbronn"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://notar-drwingerter.de/leistungen/immobilien/#webpage",
+      "url": "https://notar-drwingerter.de/leistungen/immobilien/",
+      "name": "Immobilienkauf und -verkauf – Notar Heilbronn",
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://notar-drwingerter.de/#website"
+      },
+      "about": {
+        "@id": "https://notar-drwingerter.de/leistungen/immobilien/#service"
+      }
+    }
   ]
 }
 </script>
@@ -75,6 +122,16 @@
   <div class="article">
     <div class="wrap article__grid">
       <div class="article__body">
+        <div class="glance">
+          <p class="glance__title">Auf einen Blick</p>
+          <ul>
+            <li>Kaufvertrag, Auflassung und Grundbuchvollzug aus einer Hand.</li>
+            <li>Der Notar sichert Käufer und Verkäufer ab, bevor Geld fließt.</li>
+            <li>Mitbringen: Ausweis, Grundbuchauszug, bei Wohnungen die Teilungserklärung.</li>
+            <li>Gebühren nach GNotKG – Beispiele auf der <a href="/kosten/">Kostenseite</a>.</li>
+          </ul>
+        </div>
+
 
         <h2>Warum der Notar mitwirkt</h2>
         <p>Ein Immobilienkauf ist kein Alltagsgeschäft: Hohe Beträge werden investiert, häufig mit Darlehen, und der Grundbesitz ist für Verkäufer oft der bedeutendste Teil ihres Vermögens. Damit beide Seiten sachgemäß beraten sind und Risiken vermieden werden, ist die Mitwirkung des Notars gesetzlich vorgesehen.</p>
@@ -131,6 +188,7 @@
             <li><a href="/leistungen/schenken/">Schenken und vorweggenommene Erbfolge</a></li>
             <li><a href="/leistungen/vererben/">Vererben</a></li>
             <li><a href="/kosten/">Was kostet eine Beurkundung?</a></li>
+            <li><a href="/formulare/">Alle Formulare im Überblick</a></li>
           </ul>
         </div>
       </aside>

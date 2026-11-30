@@ -17,15 +17,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-2">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://notar-drwingerter.de/" },
-    { "@type": "ListItem", "position": 2, "name": "Leistungen", "item": "https://notar-drwingerter.de/leistungen/" },
-    { "@type": "ListItem", "position": 3, "name": "Unternehmen", "item": "https://notar-drwingerter.de/leistungen/unternehmen/" }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://notar-drwingerter.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Leistungen",
+          "item": "https://notar-drwingerter.de/leistungen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Unternehmen",
+          "item": "https://notar-drwingerter.de/leistungen/unternehmen/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://notar-drwingerter.de/leistungen/unternehmen/#service",
+      "name": "Gesellschaftsgründung, Handelsregister und Unternehmensnachfolge",
+      "serviceType": "Gesellschaftsrecht und Handelsregister",
+      "url": "https://notar-drwingerter.de/leistungen/unternehmen/",
+      "provider": {
+        "@id": "https://notar-drwingerter.de/#notariat"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Heilbronn"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://notar-drwingerter.de/leistungen/unternehmen/#webpage",
+      "url": "https://notar-drwingerter.de/leistungen/unternehmen/",
+      "name": "Unternehmen und Gesellschaften – Notar Heilbronn",
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://notar-drwingerter.de/#website"
+      },
+      "about": {
+        "@id": "https://notar-drwingerter.de/leistungen/unternehmen/#service"
+      }
+    }
   ]
 }
 </script>
@@ -75,6 +122,16 @@
   <div class="article">
     <div class="wrap article__grid">
       <div class="article__body">
+        <div class="glance">
+          <p class="glance__title">Auf einen Blick</p>
+          <ul>
+            <li>Rechtsform, Handelsregister, Anteilsübertragung und Unternehmensnachfolge.</li>
+            <li>Handelsregisteranmeldungen werden notariell beglaubigt.</li>
+            <li>Für die Erstberatung: aktueller Handelsregisterauszug und Gesellschaftsvertrag.</li>
+            <li>Kosten und Gebühren: Beispiele auf der <a href="/kosten/">Kostenseite</a>.</li>
+          </ul>
+        </div>
+
 
         <h2>Die erste Frage: die Rechtsform</h2>
         <p>Bei der Wahl der Rechtsform sind zahlreiche Faktoren zu berücksichtigen. Rechtlich fallen Aspekte des Gesellschaftsrechts, des Handelsbilanzrechts und des Steuerrechts ins Gewicht. Von besonderer Bedeutung ist die Haftungsfrage: Wer haftet mit welchem Vermögen, und wie lässt sich das begrenzen?</p>
@@ -128,6 +185,7 @@
             <li><a href="/leistungen/vererben/">Vererben und Nachfolge</a></li>
             <li><a href="/leistungen/schenken/">Schenken und vorweggenommene Erbfolge</a></li>
             <li><a href="/kosten/">Kosten einer Beurkundung</a></li>
+            <li><a href="/formulare/">Alle Formulare im Überblick</a></li>
           </ul>
         </div>
       </aside>

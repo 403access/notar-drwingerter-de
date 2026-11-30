@@ -40,6 +40,8 @@ kein Cookie-Banner — und **keine externen Requests** beim Seitenaufruf.
 | `docs/08-umsetzungsprotokoll.md` | Positionsprotokoll B1–B8, C1–C4: was gebaut wurde und wie es geprüft ist |
 | `docs/09-optionen.md` | Dossiers zu E1–E9 (Fotos, Marke, FAQ, Formular, Local SEO, DMARC …) |
 | `docs/10-launch-checkliste.md` | Abhakliste für den Cutover inkl. Rollback und Abnahmekriterien |
+| `docs/11-seo-geo-aeo-llmo.md` | Lagebild 2026: SEO vs. GEO vs. AEO vs. LLMO, Ist-Lücken, Maßnahmenplan, Messung |
+| `docs/12-h0-umsetzung.md` | Umsetzungsprotokoll H0: Entity-Graph, Antwortblöcke, AI-Policy, Prüfergebnisse |
 | `_research/` | Beweismittel: Crawl, extrahierte Inhalte, Screenshots, DNS-/TLS-/Header-Messungen |
 | `site/` | Die neue Website — exakt das Deploy-Artefakt |
 | `tools/` | Prüf- und Hilfsskripte (Budget, Links, axe, Apache-Test, Screenshots) |

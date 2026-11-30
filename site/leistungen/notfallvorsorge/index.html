@@ -17,15 +17,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-2">
+<link rel="stylesheet" href="/assets/css/style.css?v=2026-11-30-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://notar-drwingerter.de/" },
-    { "@type": "ListItem", "position": 2, "name": "Leistungen", "item": "https://notar-drwingerter.de/leistungen/" },
-    { "@type": "ListItem", "position": 3, "name": "Vorsorge", "item": "https://notar-drwingerter.de/leistungen/notfallvorsorge/" }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://notar-drwingerter.de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Leistungen",
+          "item": "https://notar-drwingerter.de/leistungen/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vorsorge",
+          "item": "https://notar-drwingerter.de/leistungen/notfallvorsorge/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://notar-drwingerter.de/leistungen/notfallvorsorge/#service",
+      "name": "Vorsorgevollmacht und Patientenverfügung",
+      "serviceType": "Vorsorge und Betreuungsrecht",
+      "url": "https://notar-drwingerter.de/leistungen/notfallvorsorge/",
+      "provider": {
+        "@id": "https://notar-drwingerter.de/#notariat"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Heilbronn"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://notar-drwingerter.de/leistungen/notfallvorsorge/#webpage",
+      "url": "https://notar-drwingerter.de/leistungen/notfallvorsorge/",
+      "name": "Vorsorgevollmacht und Patientenverfügung – Notar Heilbronn",
+      "inLanguage": "de-DE",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://notar-drwingerter.de/#website"
+      },
+      "about": {
+        "@id": "https://notar-drwingerter.de/leistungen/notfallvorsorge/#service"
+      }
+    }
   ]
 }
 </script>
@@ -75,6 +122,16 @@
   <div class="article">
     <div class="wrap article__grid">
       <div class="article__body">
+        <div class="glance">
+          <p class="glance__title">Auf einen Blick</p>
+          <ul>
+            <li>Vorsorgevollmacht, Betreuungsverfügung, Generalvollmacht und Patientenverfügung.</li>
+            <li>Ohne Vollmacht entscheidet im Ernstfall ein gerichtlich bestellter Betreuer.</li>
+            <li>Die Urkunden werden im Zentralen Vorsorgeregister registriert.</li>
+            <li>Für den Termin: Ausweis und Angaben zur Vertrauensperson.</li>
+          </ul>
+        </div>
+
 
         <h2>Warum Vorsorge nötig ist</h2>
         <p>Eine plötzliche oder altersbedingte Krankheit, ein Unfall: Die persönliche Lebensgestaltung ändert sich, und möglicherweise können Sie Ihre Angelegenheiten rechtlich nicht mehr selbst regeln. Der nächste Verwandte, der Ehegatte oder der Lebensgefährte kann in dieser Situation nicht automatisch handeln und entscheiden.</p>
@@ -118,6 +175,8 @@
             <li><a href="/leistungen/vererben/">Testament und Erbvertrag</a></li>
             <li><a href="/leistungen/familie/">Familie</a></li>
             <li><a href="https://www.vorsorgeregister.de/" rel="noopener">Zentrales Vorsorgeregister (extern)</a></li>
+            <li><a href="/kosten/">Kosten einer Beurkundung</a></li>
+            <li><a href="/formulare/">Alle Formulare im Überblick</a></li>
           </ul>
         </div>
       </aside>
